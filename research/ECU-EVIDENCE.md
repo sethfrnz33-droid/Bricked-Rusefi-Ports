@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R28 follow-up
+
+[Photo provenance correction](N54-PHOTO-PROVENANCE-R28.md) — MSD81 PDF cover is explicitly MSD81.2 N43 Index 04, not verified N54 MSD81; MSD80 cover is Index 01. Component ledgers corrected and historical source warnings inserted.
+
 ## N54 R27 follow-up
 
 [Donor application and image qualification](N54-DONOR-QUALIFICATION-R27.md) — exact donor part reported for both N53/N54, catalogue dates corroborated, and three different reported image sizes distinguished. No physical routing promoted.

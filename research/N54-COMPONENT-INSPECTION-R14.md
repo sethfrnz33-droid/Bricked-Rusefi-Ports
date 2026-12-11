@@ -1,5 +1,7 @@
 # N54 R14 — communication and motor-driver component inspection
 
+**R28 provenance correction:** the cover of the referenced Dimsport MSD81 PDF explicitly identifies MSD81.2, N43, 5WK93727 / 7595179 Index 04; the internal photographs are therefore comparator evidence only, not confirmed N54 MSD81 photographs. The MSD80 document cover identifies 5WK93614 / 7573863 Index 01, not the selected 5WK93642 Index 02 donor. Within-document association is plausible but not independently proven. See [R28 source audit](N54-PHOTO-PROVENANCE-R28.md).
+
 Date: 2026-12-10 local. Re-examined the enlarged component photographs on pages 3 and 5 of both previously located Dimsport documents, rather than assuming parts from related ECU models. No matching external donor label or complete PCB schematic obtained.
 
 ## Photographic observations
