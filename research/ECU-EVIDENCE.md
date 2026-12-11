@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R3 follow-up
+
+[MSD80/MSD81 internal routing dossier](N54-MCU-ROUTING-R3.md) · [Independent board net tracker](n54-mcu-routing.csv). New component/topology evidence and candidate silicon pin functions; no confirmed internal MCU nets or complete PCB schematic.
+
 ## R2 follow-up
 
 [EDC17CP20 HW12 schematic acquisition dossier](CP20-SCHEMATIC-R2.md) — exact drawing and placement filenames, multiple archive inventory sources, commercial acquisition leads and independent donor repair evidence; actual drawing still unavailable for inspection.
