@@ -1,0 +1,11 @@
+.build/
+build/
+build-native/
+*.o
+*.elf
+*.map
+*.bin
+*.hex
+*.tar.gz
+*.zip
+__pycache__/
