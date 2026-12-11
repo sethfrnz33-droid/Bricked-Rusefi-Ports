@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R7 follow-up
+
+[MSD80 partial circuit and PCB evidence](N54-PARTIAL-SCHEMATIC-R7.md) — visually inspected simplified injector schematic, component assignment illustration, main/inverter PCB photos and Siemens 5WK93608 Index 01 label. Not a full schematic or verified MCU netlist.
+
 ## N54 R6 follow-up
 
 [Internal sensor and engineering documentation evidence](N54-INTERNAL-SENSORS-R6.md) — three MSD80 onboard functions identified from BMW service information, six board-specific routing records added, and named software-document acquisition lead; no internal pin mappings confirmed.
