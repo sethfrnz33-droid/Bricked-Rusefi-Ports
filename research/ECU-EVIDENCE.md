@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R5 follow-up
+
+[MCU revision and donor identification](N54-MCU-REVISION-R5.md) — official BC/BE documentation, oscillator bond distinction, shared CAN erratum and model-specific donor identifiers. No confirmed internal routing.
+
 ## N54 R4 follow-up
 
 [MSD80/MSD81 PCB photographs and BGA tracing lead](N54-PCB-EVIDENCE-R4.md) — independent N54 owner documented a partial BGA tracing attempt; original images inaccessible. Separate PCB photos visually inspected, including a readable MSD81 TC1796 BC marking and candidate H-bridge devices. No confirmed internal routing.
