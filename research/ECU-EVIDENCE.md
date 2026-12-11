@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R25 follow-up
+
+[Siemens wideband comparator and paired configuration evidence](N54-WIDEBAND-COMPARATOR-R25.md) — independent MS45.1 component inventory corroborates CJ120 in a predecessor Siemens platform; prior static analysis reports paired configuration and state structures. N54 fitted part and PCB routing remain unverified.
+
 ## N54 R24 follow-up
 
 [Wideband IC and photographed logic candidates](N54-COMPONENT-CANDIDATES-R24.md) · [Candidate component ledger](n54-ic-candidates-r24.csv) — Bosch CJ120 reported in the related MSV/MSD family; AHCT244 and ATIC71 B1 marking candidates on MSD81 imagery. No verified N54 wideband part or MCU route.
