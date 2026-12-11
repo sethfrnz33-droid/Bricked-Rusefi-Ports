@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R27 follow-up
+
+[Donor application and image qualification](N54-DONOR-QUALIFICATION-R27.md) — exact donor part reported for both N53/N54, catalogue dates corroborated, and three different reported image sizes distinguished. No physical routing promoted.
+
 ## N54 R26 follow-up
 
 [Wideband application circuit and I8A0S donor qualification](N54-DONOR-CIRCUIT-R26.md) — actual Bosch CJ120/CJ125 reference diagram retrieved; two commercial I8A0S-family listings associate software with 5WK93642, and a repair record identifies Index 02. No N54 PCB net confirmed.
