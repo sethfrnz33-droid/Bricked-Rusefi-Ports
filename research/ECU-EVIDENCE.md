@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R30 follow-up
+
+[Paired GPIO static linkage and named wideband evidence](N54-PAIRED-LINKAGE-R30.md) — two existing GPIO associations strengthened; engineering A2L explicitly names CJ120 in a diagnostic description per reviewed static receipt. Production IC identity and physical routes remain unverified.
+
 ## N54 R29 follow-up
 
 [Paired GPIO candidate reconciliation](N54-PAIRED-GPIO-R29.md) — four associated GPIO candidates, three new unique balls; 34 total, 21 production-supported, 16 engineering-supported, zero physical routes.

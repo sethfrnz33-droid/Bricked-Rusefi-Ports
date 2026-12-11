@@ -10,8 +10,8 @@ B6,P0.6,,GPIO modification,,R18,unknown,false
 C5,P0.12,GPIO modification,,,R18,unknown,false
 D5,P0.13,GPIO modification,,,R18,unknown,false
 D4,P0.15,SPI software select candidate,,GPIO,R19,unknown,false
-N3,P1.6,paired instance 0 GPIO-read candidate; pointer chain incomplete,,MLI0 TVALID0A,R29,unknown,false
-N2,P1.7,paired instance 1 GPIO-read candidate; pointer chain incomplete,,MLI0 TDATA0,R29,unknown,false
+N3,P1.6,paired instance 0 GPIO read; static pointer linkage; runtime unverified,,MLI0 TVALID0A,R29;R30,unknown,false
+N2,P1.7,paired instance 1 GPIO read; static pointer linkage; runtime unverified,,MLI0 TDATA0,R29;R30,unknown,false
 L3,P1.13,GPIO modification,,,R18,unknown,false
 L2,P1.14,GPIO modification,,,R18,unknown,false
 D3,P2.2,SPI software select candidate,SSC0 SLSO2,SSC1 SLSO2,R10;R16;R19,unknown,false
