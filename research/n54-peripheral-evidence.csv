@@ -2,4 +2,4 @@ logical_endpoint,n54_service_evidence,prior_engineering_evidence,part_number,ssc
 knock,2AB5_P16A4_SPI,reported_A2L_SPI_diagnosis,unknown,unknown,unknown,false
 multiple_output_stage,2AB6_P16A5_module,reported_A2L_SPI_diagnosis,unknown,unknown,unknown,false
 wideband_bank_2,2C42_P3023_SPI,reported_A2L_SPI_counter,unknown,unknown,unknown,false
-wideband_bank_1,not_independently_confirmed,reported_A2L_SPI_counter,unknown,unknown,unknown,false
+wideband_bank_1,P3022_P3024_N54_service_index,reported_A2L_SPI_counter,unknown,unknown,unknown,false
