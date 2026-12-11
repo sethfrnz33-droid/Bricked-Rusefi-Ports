@@ -1,0 +1,13 @@
+peripheral,signal,gpio,bga416_ball,evidence,destination_device,physical_net_verified
+SSC0,SLSO0,dedicated,AE14,engineering_descriptor,unknown,false
+SSC0,SLSO1,dedicated,AC15,engineering_descriptor,unknown,false
+SSC0,SLSO2,P2.2,D3,engineering_descriptor,unknown,false
+SSC0,SLSO3,P2.3,D2,engineering_descriptor,unknown,false
+SSC0,SLSO4,P2.4,D1,engineering_descriptor,unknown,false
+SSC0,SLSO5,P2.5,C1,engineering_descriptor,unknown,false
+SSC0,SLSO6,P2.6,B1,engineering_descriptor,unknown,false
+SSC0,MTSR0,dedicated,AF15,silicon_capability,unknown,false
+SSC0,MRST0,dedicated,AE15,silicon_capability,unknown,false
+SSC0,SCLK0,dedicated,AF14,silicon_capability,unknown,false
+SSC0,SLSI0,dedicated,AD15,silicon_capability,unknown,false
+SSC1,software_select,P7.2,U4,engineering_static_call,unknown,false

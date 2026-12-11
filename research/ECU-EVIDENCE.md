@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R16 follow-up
+
+[SPI selection evidence and package cross-check](N54-SPI-SELECT-R16.md) · [SPI select ledger](n54-spi-select-evidence.csv) — seven reported SSC0 select candidates and one engineering SSC1 software-select candidate; seven new unique BGA coordinates. No physical routes or device associations verified.
+
 ## N54 R15 follow-up
 
 [MSD81.0 CAN interface and variant evidence](N54-CAN-INTERFACES-R15.md) · [CAN connector ledger](n54-can-interface-evidence.csv) — local CAN and application CAN connector candidates identified from an MSD81.0-specific service table. Population and routing unverified; generic non-N54 connector tables conflict at these positions.
