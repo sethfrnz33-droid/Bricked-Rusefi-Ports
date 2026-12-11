@@ -1,0 +1,183 @@
+manufacturer,ecu,reported_mcus,stage,full_firmware_verified,hardware_validated,source_ids
+Bosch,BMSMP,TC1793,Candidate,false,false,E
+Bosch,BMSX,TC1797,Candidate,false,false,E
+Bosch,EDC17C06,TC1766,Candidate,false,false,E
+Bosch,EDC17C08,TC1766,Candidate,false,false,E
+Bosch,EDC17C10,TC1796 / TC1797,Candidate,false,false,E
+Bosch,EDC17C11,TC1766,Candidate,false,false,E
+Bosch,EDC17C18,TC1766,Candidate,false,false,E
+Bosch,EDC17C19,TC1792,Candidate,false,false,E
+Bosch,EDC17C41,TC1797,Candidate,false,false,E
+Bosch,EDC17C42,TC1767,Candidate,false,false,E
+Bosch,EDC17C43,TC1797,Candidate,false,false,E
+Bosch,EDC17C46,TC1767,Candidate,false,false,E
+Bosch,EDC17C49,TC1797,Candidate,false,false,E
+Bosch,EDC17C50,TC1797,Candidate,false,false,E
+Bosch,EDC17C53,TC1767,Candidate,false,false,E
+Bosch,EDC17C54,TC1797,Candidate,false,false,E
+Bosch,EDC17C55,TC1767,Candidate,false,false,E
+Bosch,EDC17C56,TC1797,Candidate,false,false,E
+Bosch,EDC17C57,TC1793,Candidate,false,false,E
+Bosch,EDC17C59,TC1767,Candidate,false,false,E
+Bosch,EDC17C60,TC1793,Candidate,false,false,E
+Bosch,EDC17C64,TC1767 / TC1797,Candidate,false,false,E;V
+Bosch,EDC17C66,TC1793,Candidate,false,false,E
+Bosch,EDC17C69,TC1793,Candidate,false,false,E
+Bosch,EDC17C72,TC1782,Candidate,false,false,F
+Bosch,EDC17C74,TC1793,Candidate,false,false,E
+Bosch,EDC17C76,TC1793,Candidate,false,false,B
+Bosch,EDC17C79,TC1797,Candidate,false,false,E
+Bosch,EDC17C84,TC1782,Candidate,false,false,E
+Bosch,EDC17CP01,TC1796,Candidate,false,false,E
+Bosch,EDC17CP02,TC1766,Candidate,false,false,E
+Bosch,EDC17CP04,TC1796,Candidate,false,false,E
+Bosch,EDC17CP05,TC1796 / TC1797,Candidate,false,false,E
+Bosch,EDC17CP06,TC1796,Candidate,false,false,E
+Bosch,EDC17CP07,TC1766,Candidate,false,false,E
+Bosch,EDC17CP09,TC1796,Candidate,false,false,E
+Bosch,EDC17CP10,TC1796,Candidate,false,false,E
+Bosch,EDC17CP11,TC1796,Candidate,false,false,E
+Bosch,EDC17CP14,TC1796,Bring-up,false,false,E
+Bosch,EDC17CP15,TC1796,Candidate,false,false,E
+Bosch,EDC17CP19,TC1766,Candidate,false,false,H
+Bosch,EDC17CP20,TC1796,Candidate,false,false,E
+Bosch,EDC17CP22,TC1796,Candidate,false,false,E
+Bosch,EDC17CP24,TC1796,Candidate,false,false,E
+Bosch,EDC17CP42,TC1797,Candidate,false,false,E
+Bosch,EDC17CP44,TC1797,Candidate,false,false,F
+Bosch,EDC17CP45,TC1797,Candidate,false,false,E
+Bosch,EDC17CP47,TC1797,Candidate,false,false,E
+Bosch,EDC17CP48,TC1797,Candidate,false,false,E
+Bosch,EDC17CP49,TC1797,Candidate,false,false,E
+Bosch,EDC17CP52,TC1797,Candidate,false,false,E
+Bosch,EDC17CP54,TC1793 / TC1797,Candidate,false,false,E
+Bosch,EDC17CP55,TC1793,Candidate,false,false,H
+Bosch,EDC17CP57,TC1793,Candidate,false,false,E
+Bosch,EDC17CP58,TC1767,Candidate,false,false,E
+Bosch,EDC17CP60,TC1793,Candidate,false,false,E
+Bosch,EDC17CP65,TC1793,Candidate,false,false,E
+Bosch,EDC17CP74,TC1793,Candidate,false,false,E
+Bosch,EDC17CV42,TC1797,Candidate,false,false,E
+Bosch,EDC17CV52,TC1797,Candidate,false,false,E
+Bosch,EDC17CV56,TC1767,Candidate,false,false,E
+Bosch,EDC17U1,TC1766,Candidate,false,false,E
+Bosch,EDC17U5,TC1796,Candidate,false,false,E
+Bosch,M17.8.7,TC1762,Candidate,false,false,E
+Bosch,ME17.1.6,TC1797,Candidate,false,false,E
+Bosch,ME17.2,TC1797,Candidate,false,false,E
+Bosch,ME17.4.5,TC1796,Candidate,false,false,E
+Bosch,ME17.4.6,TC1796,Candidate,false,false,E
+Bosch,ME17.5.6,TC1767,Candidate,false,false,F
+Bosch,ME17.5.20,TC1767,Candidate,false,false,E
+Bosch,ME17.5.24,TC1724,Candidate,false,false,F
+Bosch,ME17.5.26,TC1724,Candidate,false,false,F
+Bosch,ME17.7,TC1796,Candidate,false,false,F
+Bosch,ME17.7.8,TC1797,Candidate,false,false,E
+Bosch,ME17.7.20,TC1782,Candidate,false,false,F
+Bosch,ME17.8.3,TC1797,Candidate,false,false,E
+Bosch,ME17.8.5,TC1762,Candidate,false,false,E
+Bosch,ME17.9.1,TC1796,Candidate,false,false,F
+Bosch,ME17.9.11,TC1762,Candidate,false,false,F
+Bosch,ME17.9.20,TC1782,Candidate,false,false,E
+Bosch,ME17.9.23,TC1724,Candidate,false,false,H
+Bosch,ME17.9.62,TC1724,Candidate,false,false,F
+Bosch,MED17.0.1,TC1767,Candidate,false,false,E
+Bosch,MED17.1,TC1796 / TC1797,Candidate,false,false,E
+Bosch,MED17.1.1,TC1796 / TC1797,Candidate,false,false,E
+Bosch,MED17.1.6,TC1797,Candidate,false,false,E
+Bosch,MED17.1.11,TC1797,Candidate,false,false,E
+Bosch,MED17.1.21,TC1793,Candidate,false,false,V
+Bosch,MED17.1.27,TC1793,Candidate,false,false,V
+Bosch,MED17.1.61,TC1793,Candidate,false,false,F
+Bosch,MED17.2,TC1766 / TC1767,Candidate,false,false,E
+Bosch,MED17.2.2,TC1767 / TC1796 / TC1797,Candidate,false,false,E
+Bosch,MED17.3,TC1797,Candidate,false,false,E
+Bosch,MED17.3.3,TC1793,Candidate,false,false,E
+Bosch,MED17.3.4,TC1797,Candidate,false,false,E
+Bosch,MED17.3.5,TC1793,Candidate,false,false,E
+Bosch,MED17.4,TC1766 / TC1796,Candidate,false,false,E
+Bosch,MED17.4.2,TC1767,Candidate,false,false,E
+Bosch,MED17.4.4,TC1793,Candidate,false,false,E
+Bosch,MED17.5,TC1766 / TC1796,Candidate,false,false,E;F
+Bosch,MED17.5.1,TC1796,Candidate,false,false,E
+Bosch,MED17.5.2,TC1767,Candidate,false,false,E
+Bosch,MED17.5.5,TC1766 / TC1767,Candidate,false,false,E;V
+Bosch,MED17.5.20,TC1766,Candidate,false,false,E
+Bosch,MED17.5.21,TC1782,Candidate,false,false,E
+Bosch,MED17.5.25,TC1782,Candidate,false,false,E
+Bosch,MED17.7.1,TC1797,Candidate,false,false,E
+Bosch,MED17.7.2,TC1797,Candidate,false,false,E
+Bosch,MED17.7.3,TC1797,Candidate,false,false,E
+Bosch,MED17.7.3.1,TC1797,Candidate,false,false,E
+Bosch,MED17.7.5,TC1793,Candidate,false,false,E
+Bosch,MED17.8.2,TC1767,Candidate,false,false,F
+Bosch,MED17.8.3,TC1797,Candidate,false,false,H
+Bosch,MED17.8.31,TC1797,Candidate,false,false,E
+Bosch,MED17.8.32,TC1793,Candidate,false,false,H
+Bosch,MED17.8.33,TC1793,Candidate,false,false,E
+Bosch,MED17.9.3,TC1793,Candidate,false,false,E
+Bosch,MED17.9.7,TC1767,Candidate,false,false,H
+Bosch,MED17.9.8,TC1767,Candidate,false,false,E
+Bosch,MED17.9.9,TC1793,Candidate,false,false,H
+Bosch,MED17.9.52,TC1782,Candidate,false,false,E
+Bosch,MED17.9.63,TC1793,Candidate,false,false,E
+Bosch,MEDC17.9,TC1793,Candidate,false,false,E
+Bosch,MEDG17.0,TC1797,Candidate,false,false,H
+Bosch,MEG17.9.13,TC1762,Candidate,false,false,F
+Bosch,MEV17.2,TC1796,Candidate,false,false,B
+Bosch,MEV17.2.2,TC1767,Candidate,false,false,E
+Bosch,MEV17.4,TC1766,Candidate,false,false,E
+Bosch,MEV17.4.6,TC1796,Candidate,false,false,E
+Bosch,MEVD17.2,TC1797,Candidate,false,false,B
+Bosch,MEVD17.2.2,TC1797,Candidate,false,false,E
+Bosch,MEVD17.2.3,TC1793,Candidate,false,false,E
+Bosch,MEVD17.2.4,TC1797,Candidate,false,false,E
+Bosch,MEVD17.2.5,TC1797,Candidate,false,false,E
+Bosch,MEVD17.2.6,TC1797,Candidate,false,false,E
+Bosch,MEVD17.2.7,TC1797,Candidate,false,false,E
+Bosch,MEVD17.2.8,TC1797,Candidate,false,false,E
+Bosch,MEVD17.2.9,TC1797,Candidate,false,false,E
+Bosch,MEVD17.2.G,TC1797,Candidate,false,false,E
+Bosch,MEVD17.2.H,TC1797,Candidate,false,false,B
+Bosch,MEVD17.2.P,TC1797,Candidate,false,false,B
+Bosch,MEVD17.4.2,TC1797,Candidate,false,false,E
+Bosch,MEVD17.4.4,TC1793,Candidate,false,false,E
+Bosch,MEVD17.8.4,TC1797,Candidate,false,false,B
+Delphi,CRD3.10,TC1797,Candidate,false,false,E
+Siemens / Continental,EMS2208,TC1767,Candidate,false,false,H
+Siemens / Continental,EMS2302,TC1724,Candidate,false,false,F
+Siemens / Continental,EMS2511,TC1791,Candidate,false,false,E
+Siemens / Continental,EMS3110,TC1766,Candidate,false,false,E
+Siemens / Continental,EMS3120,TC1738,Candidate,false,false,H
+Siemens / Continental,EMS3155,TC1782,Candidate,false,false,E
+Siemens / Continental,EMS3180,TC1738,Candidate,false,false,F
+Siemens / Continental,MSD80,TC1796,Research,false,false,B
+Siemens / Continental,MSD81,TC1796,Research,false,false,B
+Siemens / Continental,MSD81.2,TC1796,Candidate,false,false,B
+Siemens / Continental,MSD85,TC1796,Candidate,false,false,B
+Siemens / Continental,MSD85.4,TC1796,Candidate,false,false,B
+Siemens / Continental,MSD87,TC1796,Candidate,false,false,B
+Siemens / Continental,MSV80,TC1796,Candidate,false,false,B
+Siemens / Continental,MSV90,TC1796,Candidate,false,false,B
+Siemens / Continental,PCR2.1,TC1796,Candidate,false,false,E
+Siemens / Continental,SDI3,TC1796,Candidate,false,false,E
+Siemens / Continental,SDI4,TC1796,Candidate,false,false,E
+Siemens / Continental,SDI6,TC1796,Candidate,false,false,E
+Siemens / Continental,SDI6.1,TC1796,Candidate,false,false,E
+Siemens / Continental,SID208,TC1797,Candidate,false,false,E
+Siemens / Continental,SID305,TC1766,Candidate,false,false,H
+Siemens / Continental,SID307,TC1767,Candidate,false,false,H
+Siemens / Continental,SID309,TC1767,Candidate,false,false,E
+Siemens / Continental,SID310,TC1791,Candidate,false,false,H
+Siemens / Continental,SID807,TC1796,Candidate,false,false,E
+Siemens / Continental,SID807-EVO,TC1797,Candidate,false,false,E
+Siemens / Continental,SIM2K-240,TC1767,Candidate,false,false,E
+Siemens / Continental,SIM2K-241,TC1767,Candidate,false,false,F
+Siemens / Continental,SIM2K-250,TC1782,Candidate,false,false,F
+Siemens / Continental,SIM2K-251,TC1782,Candidate,false,false,F
+Siemens / Continental,SIM2K-253,TC1782,Candidate,false,false,F
+Siemens / Continental,SIMOS12.1,TC1797,Candidate,false,false,V
+Siemens / Continental,SIMOS12.2,TC1797,Candidate,false,false,V
+Siemens / Continental,SIMOS18.1,TC1791,Candidate,false,false,V
+Siemens / Continental,SIMOS18.10,TC1791,Candidate,false,false,V
+Temic,DDEC6,TC1796,Candidate,false,false,H

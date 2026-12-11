@@ -9,8 +9,14 @@ This repository is the firmware-only home for BrickECU's OEM TriCore TC17 ports.
 | Board | Processor | Status |
 | --- | --- | --- |
 | EDC17CP14 Brick | TC1796 | In development; bring-up only |
-| MSD80 Brick | TC1796 | Planned |
-| MSD81 Brick | TC1796 | Planned |
+| MSD80 Brick | TC1796 | Hardware research |
+| MSD81 Brick | TC1796 | Hardware research |
+
+## Port roadmap
+
+**182 identified candidate ECU model labels:** 1 in bring-up, 2 in hardware research, 179 candidates not started; no complete firmware builds or hardware-validated releases.
+
+[Full ECU progress matrix](PORTS.md) · [Machine-readable catalog](ports.csv)
 
 ## Layout
 
