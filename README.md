@@ -12,6 +12,10 @@ This repository is the firmware-only home for BrickECU's OEM TriCore TC17 ports.
 | MSD80 Brick | TC1796 | Hardware research |
 | MSD81 Brick | TC1796 | Hardware research |
 
+## Current development scope
+
+One shared rusEFI TriCore platform, one repository, separate ECU and hardware-revision build targets. Retain the EDC17CP14 diesel target and all existing diesel development evidence; continue CP14 integration without expanding to additional diesel board targets for now. Prioritize gasoline ECU schematic and firmware-reference research for new targets (MSD80, MSD81, MED17.1, MSV80 and other verified TC17 variants). Keep the full candidate catalog and CP20 research as reference; CP20 is deferred, not an active build. Do not duplicate the shared CPU port or engine code by fuel type. No new board is claimed to build until its own configuration and full firmware are verified.
+
 ## Port roadmap
 
 **182 identified candidate ECU model labels:** 1 in bring-up, 2 in hardware research, 179 candidates not started; no complete firmware builds or hardware-validated releases.
