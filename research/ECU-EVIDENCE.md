@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R13 follow-up
+
+[BMW internal schematic comparator and N54 acquisition leads](N54-SCHEMATIC-ACQUISITION-R13.md) — ten-page MS_S65_C3 internal drawing located and sampled visually; different processor architecture, comparison only. Two commercial N54 repair-library leads qualified; no N54 drawing or physical net verified.
+
 ## N54 R12 follow-up
 
 [Cross-board device evidence](N54-COMPARATOR-EVIDENCE-R12.md) · [Separate MSD85.1 component ledger](msd85-1-component-evidence.csv) — BMW bulletin confirms both N54 knock channels on MSD80/MSD81; related gasoline MSD85.1 repair reference names seven device markings. No physical N54 net verified.
