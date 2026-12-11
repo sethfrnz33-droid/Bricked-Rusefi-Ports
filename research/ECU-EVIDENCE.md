@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R11 follow-up
+
+[Peripheral-function corroboration](N54-PERIPHERAL-EVIDENCE-R11.md) · [Logical peripheral ledger](n54-peripheral-evidence.csv) — N54 service excerpts corroborate knock and wideband-bank-two SPI interfaces and the multi-output-stage module. Exact ICs, chip selects and physical routing remain unknown.
+
 ## N54 R10 follow-up
 
 [SSC peripheral evidence and silicon constraints](N54-SSC-EVIDENCE-R10.md) · [SSC pin candidates](n54-ssc-pin-candidates.csv) — ten package routes checked against Infineon documentation, plus BC-specific errata requirements. Actual mux and peripheral connections remain unverified.
