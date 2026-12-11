@@ -1,0 +1,11 @@
+board_scope,bank,connector,source_function_label,precise_signal_role,controller_ic,spi_select,mcu_ball,physical_net_verified
+N54_MSD80_MSD81_reference,1,X60002:6,signal,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,1,X60002:8,signal,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,1,X60002:18,signal,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,1,X60002:10,sensor_ground_label,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,1,X60002:12,heater_label,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,2,X60002:5,signal,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,2,X60002:7,signal,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,2,X60002:9,signal,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,2,X60002:11,sensor_ground_label,unknown,unknown,unknown,unknown,false
+N54_MSD80_MSD81_reference,2,X60002:13,heater_label,unknown,unknown,unknown,unknown,false

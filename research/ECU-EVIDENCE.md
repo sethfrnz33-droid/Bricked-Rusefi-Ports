@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R22 follow-up
+
+[Paired handler dispatch and wideband connector boundaries](N54-WIDEBAND-BOUNDARY-R22.md) · [Wideband connector ledger](n54-wideband-endpoints.csv) — prior static evidence strengthens paired handler dispatch; ten external wideband endpoints cross-checked, precise signal roles and internal connectivity unknown.
+
 ## N54 R21 follow-up
 
 [Paired SPI handler and wideband diagnostic evidence](N54-SPI-HANDLERS-R21.md) — seven callback-shaped objects in prior production analysis, three primary candidate handler families and independent N54 bank-one SPI diagnostic corroboration. No physical device assignments promoted.
