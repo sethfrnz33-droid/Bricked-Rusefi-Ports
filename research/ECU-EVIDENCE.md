@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R20 follow-up
+
+[Production SSC module and select reconciliation](N54-PRODUCTION-SSC-R20.md) — five existing candidate balls gain conditional production firmware evidence; 19 production-supported candidates within the 31-ball unified ledger. Exact device destinations and physical routing remain unknown.
+
 ## N54 R19 follow-up
 
 [Revision-aware pin consolidation](N54-REVISION-PIN-MAP-R19.md) · [Unified candidate map](n54-unified-mcu-candidates.csv) — production SPI candidates P2.2 and P0.15 differ from engineering P7.2; merged and checked 31 unique candidate balls, none physically verified.

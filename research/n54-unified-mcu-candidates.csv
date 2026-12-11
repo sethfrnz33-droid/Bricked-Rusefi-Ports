@@ -13,11 +13,11 @@ D4,P0.15,SPI software select candidate,,GPIO,R19,unknown,false
 L3,P1.13,GPIO modification,,,R18,unknown,false
 L2,P1.14,GPIO modification,,,R18,unknown,false
 D3,P2.2,SPI software select candidate,SSC0 SLSO2,SSC1 SLSO2,R10;R16;R19,unknown,false
-D2,P2.3,,SSC0 SLSO3,SSC1 SLSO3,R10;R16,unknown,false
-D1,P2.4,,SSC0 SLSO4,SSC1 SLSO4,R10;R16,unknown,false
-C1,P2.5,,SSC0 SLSO5,SSC1 SLSO5,R10;R16,unknown,false
-B1,P2.6,,SSC0 SLSO6,SSC1 SLSO6,R10;R16,unknown,false
-B2,P2.7,,,SSC1 SLSO7,R10,unknown,false
+D2,P2.3,SSC0 SLSO3 conditional descriptor,SSC0 SLSO3,SSC1 SLSO3,R10;R16;R20,unknown,false
+D1,P2.4,SSC0 SLSO4 conditional descriptor,SSC0 SLSO4,SSC1 SLSO4,R10;R16;R20,unknown,false
+C1,P2.5,SSC0 SLSO5 conditional descriptor,SSC0 SLSO5,SSC1 SLSO5,R10;R16;R20,unknown,false
+B1,P2.6,SSC0 SLSO6 conditional descriptor,SSC0 SLSO6,SSC1 SLSO6,R10;R16;R20,unknown,false
+B2,P2.7,SSC0 SLSO7 conditional descriptor,,SSC1 SLSO7,R10;R20,unknown,false
 B3,P2.10,GPIO input read,GPIO input read,GPTA line 2,R8,unknown,false
 C13,P3.2,GPIO modification,,,R18,unknown,false
 AC13,P4.8,GPIO input read,GPIO input read,GPTA line 32,R8,unknown,false
