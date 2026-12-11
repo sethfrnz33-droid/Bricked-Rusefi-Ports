@@ -7,6 +7,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 - 93 have a model-listed firmware lead; no new binary was acquired or validated.
 - 107 have at least one model-level lead in those categories; remaining rows require dedicated searches. Counts overlap.
 
+## R2 follow-up
+
+[EDC17CP20 HW12 schematic acquisition dossier](CP20-SCHEMATIC-R2.md) — exact drawing and placement filenames, multiple archive inventory sources, commercial acquisition leads and independent donor repair evidence; actual drawing still unavailable for inspection.
+
 ## Strongest leads
 - EDC17CP14 HW12: existing internal schematic reference; original project reports supplied ROMs. No new acquisition.
 - EDC17CP20 HW12: an archive inventory names the internal circuit drawing. Its contents and exact PCB match still need inspection.
