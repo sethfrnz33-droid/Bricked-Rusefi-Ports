@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R6 follow-up
+
+[Internal sensor and engineering documentation evidence](N54-INTERNAL-SENSORS-R6.md) — three MSD80 onboard functions identified from BMW service information, six board-specific routing records added, and named software-document acquisition lead; no internal pin mappings confirmed.
+
 ## N54 R5 follow-up
 
 [MCU revision and donor identification](N54-MCU-REVISION-R5.md) — official BC/BE documentation, oscillator bond distinction, shared CAN erratum and model-specific donor identifiers. No confirmed internal routing.

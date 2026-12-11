@@ -37,3 +37,9 @@ MSD81,unverified,injector_driver_interface,,unknown,,,,unknown
 MSD81,unverified,throttle_driver_interface,,unknown,,,,unknown
 MSD81,unverified,watchdog_interface,,unknown,,,,unknown
 MSD81,unverified,wideband_interface,,unknown,,,,unknown
+MSD80,unverified,onboard_temperature,,BMW_WDS_onboard_function,,,,unknown
+MSD80,unverified,onboard_ambient_pressure,,BMW_WDS_onboard_function,,,,unknown
+MSD80,unverified,onboard_terminal87_voltage,,BMW_WDS_onboard_function,,,,unknown
+MSD81,unverified,onboard_temperature,,unknown,,,,unknown
+MSD81,unverified,onboard_ambient_pressure,,unknown,,,,unknown
+MSD81,unverified,onboard_terminal87_voltage,,unknown,,,,unknown
