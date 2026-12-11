@@ -18,6 +18,12 @@ This repository is the firmware-only home for BrickECU's OEM TriCore TC17 ports.
 
 [Full ECU progress matrix](PORTS.md) · [Machine-readable catalog](ports.csv)
 
+## Hardware and firmware research
+
+[ECU evidence tracker (all 182 models)](research/ECU-EVIDENCE.md) · [Evidence CSV](research/ecu-evidence.csv)
+
+Initial catalog screening: 39 schematic/repair-document leads, 7 board/repair-reference leads, 93 model-listed firmware leads; no newly acquired or validated binaries.
+
 ## Layout
 
 Use the normal rusEFI layout: `firmware/config/boards/<ecu>_brick/` for board-specific configuration and hardware revision selection, and `firmware/hw_layer/ports/tricore/` for shared CPU support. Keep engine controllers, tuning, configuration generators, dependencies and regression tests. No unrelated board release targets or GitHub Actions. No OEM ROMs, EEPROM dumps, research archives or compiler archives.
