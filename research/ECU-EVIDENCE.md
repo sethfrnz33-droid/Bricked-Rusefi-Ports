@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R18 follow-up
+
+[Production GPIO evidence and candidate count](N54-PRODUCTION-GPIO-R18.md) · [GPIO candidate ledger](n54-production-gpio-evidence.csv) — nine production output-modification candidates, twelve unique production GPIOs including prior inputs; thirty unique mixed-evidence candidate balls overall. Physical routes remain unverified.
+
 ## N54 R17 follow-up
 
 [BSD interface and CAN population reconciliation](N54-BSD-CAN-R17.md) · [Interface conflict ledger](n54-bsd-can-evidence.csv) — three BSD endpoints share a logical signal designation; an N54-specific connector table marks optional CAN positions unused. Physical topology and chip identity unknown.

@@ -1,0 +1,11 @@
+gpio,bga416_ball,reported_firmware_evidence,external_function,physical_net_verified
+P0.5,A6,production_and_engineering,unknown,false
+P0.12,C5,production,unknown,false
+P0.13,D5,production,unknown,false
+P1.13,L3,production,unknown,false
+P1.14,L2,production,unknown,false
+P3.2,C13,production,unknown,false
+P5.7,A15,production,unknown,false
+P8.6,K3,production,unknown,false
+P8.0,H2,production,unknown,false
+P0.6,B6,engineering_only,unknown,false
