@@ -1,0 +1,32 @@
+bga416_ball,gpio,production_I8A0S_candidate,engineering_80B37I0E_candidate,silicon_capability,source_passes,external_device,physical_net_verified
+AC15,dedicated,,SSC0 SLSO1,,R16,unknown,false
+AD15,dedicated,,,SSC0 SLSI0,R16,unknown,false
+AE14,dedicated,,SSC0 SLSO0,,R16,unknown,false
+AE15,dedicated,,,SSC0 MRST0,R16,unknown,false
+AF14,dedicated,,,SSC0 SCLK0,R16,unknown,false
+AF15,dedicated,,,SSC0 MTSR0,R16,unknown,false
+A6,P0.5,GPIO modification,GPIO modification,,R18,unknown,false
+B6,P0.6,,GPIO modification,,R18,unknown,false
+C5,P0.12,GPIO modification,,,R18,unknown,false
+D5,P0.13,GPIO modification,,,R18,unknown,false
+D4,P0.15,SPI software select candidate,,GPIO,R19,unknown,false
+L3,P1.13,GPIO modification,,,R18,unknown,false
+L2,P1.14,GPIO modification,,,R18,unknown,false
+D3,P2.2,SPI software select candidate,SSC0 SLSO2,SSC1 SLSO2,R10;R16;R19,unknown,false
+D2,P2.3,,SSC0 SLSO3,SSC1 SLSO3,R10;R16,unknown,false
+D1,P2.4,,SSC0 SLSO4,SSC1 SLSO4,R10;R16,unknown,false
+C1,P2.5,,SSC0 SLSO5,SSC1 SLSO5,R10;R16,unknown,false
+B1,P2.6,,SSC0 SLSO6,SSC1 SLSO6,R10;R16,unknown,false
+B2,P2.7,,,SSC1 SLSO7,R10,unknown,false
+B3,P2.10,GPIO input read,GPIO input read,GPTA line 2,R8,unknown,false
+C13,P3.2,GPIO modification,,,R18,unknown,false
+AC13,P4.8,GPIO input read,GPIO input read,GPTA line 32,R8,unknown,false
+A15,P5.7,GPIO modification,,,R18,unknown,false
+F3,P6.4,,,SSC1 MTSR1,R10,unknown,false
+G4,P6.5,,,SSC1 MRST1,R10,unknown,false
+E3,P6.6,,,SSC1 SCLK1,R10,unknown,false
+G3,P6.7,,,SSC1 SLSI1,R10,unknown,false
+U4,P7.2,,SSC1 software_select,,R16,unknown,false
+H2,P8.0,GPIO input read; GPIO modification,GPIO input read,GPTA line 40,R8;R18,unknown,false
+J3,P8.2,GPIO input read,GPIO input read,GPTA line 42,R8,unknown,false
+K3,P8.6,GPIO modification,,,R18,unknown,false
