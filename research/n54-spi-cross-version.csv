@@ -1,0 +1,9 @@
+matched_record_index,engineering_ssc0_select,production_ssc0_select,correspondence_evidence,external_device,physical_net_verified
+0,0,3,reviewed_static_record_and_handler_comparison,unknown,false
+1,0,3,reviewed_static_record_and_handler_comparison,unknown,false
+2,1,6,reviewed_static_record_and_handler_comparison,unknown,false
+3,2,7,reviewed_static_record_and_handler_comparison,unknown,false
+4,3,4,reviewed_static_record_and_handler_comparison,unknown,false
+5,3,4,reviewed_static_record_and_handler_comparison,unknown,false
+6,4,5,reviewed_static_record_and_handler_comparison,unknown,false
+7,4,5,reviewed_static_record_and_handler_comparison,unknown,false
