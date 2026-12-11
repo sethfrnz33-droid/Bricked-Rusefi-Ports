@@ -1,0 +1,8 @@
+interface,connector,service_table_signal,application_reference,physical_net_verified
+BSD,X60001:3,D_BSD,battery_sensor,false
+BSD,X60005:35,D_BSD,BSD_connector,false
+BSD,X60007:26,D_BSD,coolant_pump,false
+LOCAL_CAN,X60005:22,LOCAN_H,unused_in_N54_reference,false
+LOCAL_CAN,X60005:44,LOCAN_L,unused_in_N54_reference,false
+APPLICATION_CAN,X60007:16,APPLI_CANH,unused_in_N54_reference,false
+APPLICATION_CAN,X60007:20,APPLI_CANL_optional,unused_in_N54_reference,false
