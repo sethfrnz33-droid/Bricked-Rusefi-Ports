@@ -1,0 +1,5 @@
+board_family,firmware_evidence,production_candidate_selector,engineering_candidate_selector,mcu_port,bga416_ball,gpta_io_line,external_signal,physical_net_verified
+MSD80_candidate,reviewed_prior_static_receipts,0,1,P2.10,B3,2,unknown,false
+MSD80_candidate,reviewed_prior_static_receipts,1,0,P4.8,AC13,32,unknown,false
+MSD80_candidate,reviewed_prior_static_receipts,2,2,P8.0,H2,40,unknown,false
+MSD80_candidate,reviewed_prior_static_receipts,3,3,P8.2,J3,42,unknown,false

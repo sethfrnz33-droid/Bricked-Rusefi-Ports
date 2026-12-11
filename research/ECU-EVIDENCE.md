@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R8 follow-up
+
+[Firmware GPIO evidence cross-check](N54-FIRMWARE-GPIO-R8.md) · [Separate firmware-derived candidates](n54-firmware-gpio-candidates.csv) — four GPIO and ball coordinates independently checked against Infineon documentation; prior static firmware observations reviewed, external signal identities and physical nets still unknown.
+
 ## N54 R7 follow-up
 
 [MSD80 partial circuit and PCB evidence](N54-PARTIAL-SCHEMATIC-R7.md) — visually inspected simplified injector schematic, component assignment illustration, main/inverter PCB photos and Siemens 5WK93608 Index 01 label. Not a full schematic or verified MCU netlist.
