@@ -10,6 +10,8 @@ B6,P0.6,,GPIO modification,,R18,unknown,false
 C5,P0.12,GPIO modification,,,R18,unknown,false
 D5,P0.13,GPIO modification,,,R18,unknown,false
 D4,P0.15,SPI software select candidate,,GPIO,R19,unknown,false
+N3,P1.6,paired instance 0 GPIO-read candidate; pointer chain incomplete,,MLI0 TVALID0A,R29,unknown,false
+N2,P1.7,paired instance 1 GPIO-read candidate; pointer chain incomplete,,MLI0 TDATA0,R29,unknown,false
 L3,P1.13,GPIO modification,,,R18,unknown,false
 L2,P1.14,GPIO modification,,,R18,unknown,false
 D3,P2.2,SPI software select candidate,SSC0 SLSO2,SSC1 SLSO2,R10;R16;R19,unknown,false
@@ -25,8 +27,9 @@ A15,P5.7,GPIO modification,,,R18,unknown,false
 F3,P6.4,,,SSC1 MTSR1,R10,unknown,false
 G4,P6.5,,,SSC1 MRST1,R10,unknown,false
 E3,P6.6,,,SSC1 SCLK1,R10,unknown,false
-G3,P6.7,,,SSC1 SLSI1,R10,unknown,false
+G3,P6.7,,paired instance 0 GPIO read; header attribution conditional,SSC1 SLSI1,R10;R29,unknown,false
 U4,P7.2,,SSC1 software_select,,R16,unknown,false
+U3,P7.3,,paired instance 1 GPIO read; header attribution conditional,ADC0 external multiplexer control alternate function,R29,unknown,false
 H2,P8.0,GPIO input read; GPIO modification,GPIO input read,GPTA line 40,R8;R18,unknown,false
 J3,P8.2,GPIO input read,GPIO input read,GPTA line 42,R8,unknown,false
 K3,P8.6,GPIO modification,,,R18,unknown,false
