@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R24 follow-up
+
+[Wideband IC and photographed logic candidates](N54-COMPONENT-CANDIDATES-R24.md) · [Candidate component ledger](n54-ic-candidates-r24.csv) — Bosch CJ120 reported in the related MSV/MSD family; AHCT244 and ATIC71 B1 marking candidates on MSD81 imagery. No verified N54 wideband part or MCU route.
+
 ## N54 R23 follow-up
 
 [Cross-version SPI record correspondence](N54-SPI-CORRESPONDENCE-R23.md) · [Eight-record comparison ledger](n54-spi-cross-version.csv) — five distinct engineering-to-production select correspondences, paired handler relationship corroborated in prior static receipts; no device or physical net identified.
