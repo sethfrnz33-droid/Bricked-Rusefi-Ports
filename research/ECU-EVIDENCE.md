@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R14 follow-up
+
+[Communication and motor-driver component inspection](N54-COMPONENT-INSPECTION-R14.md) · [Passive endpoint ledger](n54-component-endpoints.csv) — two apparent TJA1050 CAN transceivers on the MSD81 reference board, TLE7209-family motor-driver markings on both board references, and ten datasheet-backed CAN component endpoints. Actual MCU nets remain unknown.
+
 ## N54 R13 follow-up
 
 [BMW internal schematic comparator and N54 acquisition leads](N54-SCHEMATIC-ACQUISITION-R13.md) — ten-page MS_S65_C3 internal drawing located and sampled visually; different processor architecture, comparison only. Two commercial N54 repair-library leads qualified; no N54 drawing or physical net verified.

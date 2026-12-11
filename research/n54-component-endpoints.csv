@@ -1,0 +1,15 @@
+reference_board,local_device_id,marking,component_pin,signal,evidence,mcu_pin,connector_pin,physical_net_verified
+MSD81_photo,CAN_A,TJA1050,1,TXD,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_A,TJA1050,4,RXD,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_A,TJA1050,6,CANL,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_A,TJA1050,7,CANH,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_A,TJA1050,8,MODE,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_B,TJA1050,1,TXD,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_B,TJA1050,4,RXD,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_B,TJA1050,6,CANL,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_B,TJA1050,7,CANH,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,CAN_B,TJA1050,8,MODE,photo_marking_candidate,unknown,unknown,false
+MSD80_photo,MOTOR_A,TLE7209_family,,motor_driver,photo_marking_candidate,unknown,unknown,false
+MSD80_photo,MOTOR_B,TLE7209_family,,motor_driver,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,MOTOR_A,TLE7209-2R,,motor_driver,photo_marking_candidate,unknown,unknown,false
+MSD81_photo,MOTOR_B,TLE7209-2R,,motor_driver,photo_marking_candidate,unknown,unknown,false
