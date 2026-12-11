@@ -1,0 +1,8 @@
+board,reported_marking,reported_function,reported_quantity,source_type,n54_presence_verified,physical_net_verified
+MSD85.1,SAK-TC1796-256F150E,processor,1,third_party_repair_manual,false,false
+MSD85.1,ATIC94D1,injector_interface,2,third_party_repair_manual,false,false
+MSD85.1,TLE7209-2R,motor_driver,2,third_party_repair_manual,false,false
+MSD85.1,TJA1020T,LIN_transceiver,2,third_party_repair_manual,false,false
+MSD85.1,V503GS,ignition_switch_marking,unknown,third_party_repair_manual,false,false
+MSD85.1,4251D,regulator_marking,unknown,third_party_repair_manual,false,false
+MSD85.1,30660,transceiver_marking,unknown,third_party_repair_manual,false,false
