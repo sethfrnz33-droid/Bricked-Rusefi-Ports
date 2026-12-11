@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R15 follow-up
+
+[MSD81.0 CAN interface and variant evidence](N54-CAN-INTERFACES-R15.md) · [CAN connector ledger](n54-can-interface-evidence.csv) — local CAN and application CAN connector candidates identified from an MSD81.0-specific service table. Population and routing unverified; generic non-N54 connector tables conflict at these positions.
+
 ## N54 R14 follow-up
 
 [Communication and motor-driver component inspection](N54-COMPONENT-INSPECTION-R14.md) · [Passive endpoint ledger](n54-component-endpoints.csv) — two apparent TJA1050 CAN transceivers on the MSD81 reference board, TLE7209-family motor-driver markings on both board references, and ten datasheet-backed CAN component endpoints. Actual MCU nets remain unknown.

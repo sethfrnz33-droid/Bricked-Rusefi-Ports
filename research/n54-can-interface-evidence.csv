@@ -1,0 +1,7 @@
+board_scope,interface,signal,connector,evidence,optional,transceiver,mcu_pin,physical_net_verified
+MSD81.0_N54_service_reference,PT_CAN,H,X60001:14,corroborated,unknown,unknown,unknown,false
+MSD81.0_N54_service_reference,PT_CAN,L,X60001:1,corroborated,unknown,unknown,unknown,false
+MSD81.0_N54_service_reference,LOCAL_CAN,H,X60005:22,service_table,unknown,unknown,unknown,false
+MSD81.0_N54_service_reference,LOCAL_CAN,L,X60005:44,service_table,unknown,unknown,unknown,false
+MSD81.0_N54_service_reference,APPLICATION_CAN,H,X60007:16,service_table,unknown,unknown,unknown,false
+MSD81.0_N54_service_reference,APPLICATION_CAN,L,X60007:20,service_table,yes,unknown,unknown,false
