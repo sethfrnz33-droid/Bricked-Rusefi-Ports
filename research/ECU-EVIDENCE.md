@@ -11,6 +11,10 @@ Date: 2026-12-10. All 182 existing catalog rows now have an evidence-acquisition
 
 Retain all existing evidence. New target research prioritizes gasoline ECUs; CP14 remains the active diesel development target in the same repository. CP20 and other additional diesel candidates are deferred. Historical R1/R2 findings below remain unchanged.
 
+## N54 R10 follow-up
+
+[SSC peripheral evidence and silicon constraints](N54-SSC-EVIDENCE-R10.md) · [SSC pin candidates](n54-ssc-pin-candidates.csv) — ten package routes checked against Infineon documentation, plus BC-specific errata requirements. Actual mux and peripheral connections remain unverified.
+
 ## N54 R9 follow-up
 
 [Exact TC1796 GPTA register semantics](N54-GPTA-REGISTER-EVIDENCE-R9.md) — two timer-register identities and output-state bit verified against the exact-device manual; prior firmware receipts indicate a GPIO-versus-timer-output comparison. No physical net verified.
