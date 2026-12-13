@@ -15,7 +15,8 @@ TxResult submitTxModel(IO& io,unsigned slot,const CanFrame& frame) {
     io.write16(base+2,words.high);
     io.write16(base+4,words.low);
     for(unsigned i=0;i<4;++i) io.write16(base+6+2*i,words.payload[i]);
-    io.write16(0x24,uint16_t(~(1u<<slot)));
+    const uint16_t bit=uint16_t(1u<<slot);
+    if(io.read16(0x24)&bit) io.write16(0x24,uint16_t(~bit));
     io.write16(base,uint16_t(0xc0u|frame.length));
     return TxResult::Submitted; // not evidence of delivery
 }
