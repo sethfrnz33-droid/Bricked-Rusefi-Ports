@@ -84,3 +84,26 @@ size /tmp/e38-integrated.elf
 ```
 
 Verified locally 2026-12-12: 1,024 randomized context round trips, 33,792 decoded instructions including the rfi boundary (no rfi state-transition semantics), register clobber/recovery and memory sentinels. Assembly object 136 bytes text; integrated RAM-only ELF 1,152 bytes text, 4 data, 32 BSS. R3 startup verifier passed again at 171 instructions. All three remote source blobs match local tested contents after removing a redundant Python semicolon and rerunning its tests. No real interrupt handling or scheduler, ECU actuation, physical execution or flash image claimed.
+
+## R5 — cooperative tick scheduler
+
+Fixed eight-slot, allocation-free event scheduler for one-shot and periodic non-actuating application work. Returns elapsed event counts and a ready mask, retains periodic phase across delayed polls, and exposes the next relative deadline. No callbacks are invoked. Arm delays are relative to the most recent successful poll (or begin); callers must poll before arming if time has advanced. All access must be serialized. Intervals greater than UINT32_MAX ticks are rejected without state/output changes. This is not a ChibiOS port, an interrupt driver or an engine output scheduler.
+
+Reproduce from repository root:
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+g++ -I"$P" -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined "$P/scheduler.cpp" "$B/scheduler_test.cpp" -o /tmp/e38-scheduler-test
+/tmp/e38-scheduler-test
+clang++ --target=powerpc-none-eabi -mcpu=generic -I"$P" -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -fno-unwind-tables -Os -Wall -Wextra -Werror -c "$P/scheduler.cpp" -o /tmp/e38-scheduler.o
+ld.lld -m elf32ppc -r /tmp/e38-scheduler.o /tmp/e38-native.o /tmp/e38-runtime.o -o /tmp/e38-scheduler-combined.o
+size /tmp/e38-scheduler.o /tmp/e38-scheduler-combined.o
+readelf -Ws /tmp/e38-scheduler-combined.o
+```
+
+Verified locally 2026-12-12: 100,000 randomized scheduler rounds, 800,000 per-slot comparisons against an independent absolute-deadline reference, including wraparound, invalid input, maximum elapsed interval and periodic catch-up. UBSan clean. Native PowerPC object text 488 bytes; combined relocatable timebase/runtime/scheduler text 1,432 bytes, no unresolved non-null symbols or static data/BSS. Host scheduler instance 80 bytes, result 36 bytes; target instance footprint not measured. Remote Git blobs matched local tested files. No target runtime execution or hardware timing verification.
+
+## Deployment direction — PCM Hammer
+
+Operator selected PCM Hammer as planned E38 bench flashing tool. Upstream lists E38 read/write support: https://github.com/PcmHammer/PcmHammer/blob/develop/ReadMe.md . Keep the main firmware build independent of the flashing utility. Actual custom image acceptance, hardware revision, main-flash layout, stock backup integrity, secondary processor compatibility, and recovery are unverified. No flash packaging, protection changes or hardware writes in R5. The present RAM-only lab ELF is not a PCM Hammer image.
