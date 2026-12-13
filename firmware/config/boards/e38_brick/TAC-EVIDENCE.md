@@ -41,3 +41,13 @@ Added a bounded static scan of direct halfword stores to the QSPI control regist
 Reference: MPC561RM rev 1.2, §15.6.1.1 and tables 15-13/15-14, §15.6.5.2 (https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf). Indexed reference text verified; screenshot retrieval unavailable.
 
 Local tests: seven unittest methods passed, including all 65,536 SPCR0 field combinations. Both source blob hashes match the local tested files. Reproduce from board directory with `python -m unittest -v test_qspi_clock_inventory` and `python qspi_clock_inventory.py /path/to/read.phz`. No physical IO, stock modification, protection changes, or flash-readiness claim.
+
+## R19 — local QSPI transport and remaining companion evidence
+
+Added an injected-register-model internal loopback transport, with 1–32 word queues, bounded polling, completion index checks, mode/halt fault detection, stale completion handling and mismatch detection. No physical register binding or external TAC frames. Timeout is not a hardware abort; discard/reset the isolated model. Local UBSan host tests passed 1,024 combinations and 14 negative/status cases. ELF32 big-endian PowerPC compilation produced 788 bytes text, zero data/BSS, no unresolved non-null symbols; all three remote source hashes matched tested files. No native runtime or actual TAC exchange established.
+
+Reproduce from repository root: `g++ -std=c++17 -Wall -Wextra -Werror -O2 -fsanitize=undefined -Ifirmware/hw_layer/ports/mpc5xx firmware/config/boards/e38_brick/qspi_loopback_test.cpp -o /tmp/qspi-test && /tmp/qspi-test`. Reference MPC561RM chapter 15, tables 15-17/18; indexed text accessed.
+
+Reviewed existing independent research receipt: https://github.com/sethfrnz33-droid/E38-RusEFI-Port/blob/c2d719f32721d3bb88ca8f3a2a268096bbd90c2b/docs/spi-receive-record-execution-r75.json reports 256 synthetic receive-record runs, 155,392 retired instructions and 537 distinct instruction addresses. Not a live capture and exact OS equivalence to operator's firmware not verified. These are historical reported counts, not new test executions.
+
+Public E38 slave binary collection: https://pcmhacking.net/forums/viewtopic.php?p=133353 (post by antus dated May 30, 2025). The attachment requires forum permissions; contents and availability of matching OS 12605899 and calibration 12605912 not verified. Same thread describes independent slave throttle supervision. PCM Hammer developer thread https://pcmhacking.net/forums/viewtopic.php?t=9349 reports main OS obtains slave segment identities and CVNs via SPI. Exact EpicEFI implementation not accessible. No verified compatible external TAC protocol; no claim of companion completion or flash readiness.
