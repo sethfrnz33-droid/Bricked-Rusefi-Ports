@@ -171,3 +171,24 @@ readelf -Ws /tmp/e38-service-combined.o
 ```
 
 Fresh local results: 100,000 randomized service rounds, 800,000 slot comparisons against an independent absolute-deadline model, four maintenance limits, rollover, rejected intervals and invalid reinitialization. UBSan reported no errors. Clang 17 PowerPC build: 368 bytes service text, 84 bytes native adapter, 2,128 bytes combined relocatable text; zero static data/BSS and no unresolved non-null symbols. Host service instance 88 bytes, result 40 bytes; target object-instance sizes not measured. All four added source blobs matched the locally tested files. No target execution, real exception integration, hardware timer rearm, or full rusEFI build. PCM Hammer remains planned for eventual bench deployment.
+
+## R9 — TouCAN frame codec
+
+Shared MPC5xx CAN 2.0 frame-to-mailbox-word codec and native C-callable wrappers. Supports standard and extended IDs, data and remote frames, big-endian payload words, zero-padding and invalid ID/DLC rejection. Standard receive ID_LOW is not part of the identifier (it holds the full timestamp). The decoder accepts a stable mailbox snapshot; mailbox status/ownership, locking, timestamp handling, physical MMIO, initialization, bit timing and interrupts belong to a subsequent driver. DLC 9–15 is deliberately rejected rather than normalized. No CAN traffic is emitted.
+
+Evidence: MPC561RM rev 1.2 chapter 16, message buffer structure and tables 16-1 through 16-7 (https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf; indexed excerpts available, PDF/screenshot retrieval failed). Existing E38 research fixtures: https://github.com/sethfrnz33-droid/E38-RusEFI-Port/blob/main/firmware/can_probe.c and https://github.com/sethfrnz33-droid/E38-RusEFI-Port/blob/main/firmware/can_extended_probe.c . Board CAN routing remains unverified.
+
+Reproduce:
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+g++ -I"$P" -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined "$B/toucan_test.cpp" -o /tmp/e38-can-test
+/tmp/e38-can-test
+clang++ --target=powerpc-none-eabi -mcpu=generic -I"$P" -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -Os -Wall -Wextra -Werror -c "$B/toucan_native.cpp" -o /tmp/e38-can.o
+ld.lld -m elf32ppc -r /tmp/e38-can.o -o /tmp/e38-can-linked.o
+size /tmp/e38-can-linked.o
+readelf -h -Ws /tmp/e38-can-linked.o
+```
+
+Fresh local results: 136,864 host round trips (36,864 exhaustive standard ID/length/RTR combinations plus 100,000 seeded extended frames), two known register-word fixtures and invalid-input rejection. An initial incorrect expected extended ID_HIGH literal was corrected to 0xc6dd after independent arithmetic; the final test suite passed with UBSan enabled. Native relocatable ELF32 big-endian PowerPC object: 468 bytes text, zero static data/BSS, no unresolved non-null symbols. Three remote blobs matched local tested sources exactly. No native execution or physical CAN validation. PCM Hammer remains the planned flash tool; this is not a flashable firmware.
