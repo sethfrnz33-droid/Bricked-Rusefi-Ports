@@ -15,3 +15,7 @@ This is evidence for the upstream stock RAM kernel and the main flash baseline o
 ## Stock diagnostic sweep
 
 Operator-supplied log: 256 identifiers requested, 43 positive responses, 213 unsupported. Independent parsing counted 43 unique positive identifiers. C9 and CA repeat the expected companion part numbers 12605899 and 12605912. C0 returned 12605900 and CC returned 12579969; their meanings are unverified. D9 returned NB and DA returned AB; revision interpretation is unverified. No internal SPI traffic or calibration binary was exposed. No customer identifiers or raw diagnostic trace retained. This does not validate a custom kernel or companion compatibility.
+
+## Physical CAN controller evidence
+
+Independent parsing of the operator's verification log confirmed 46 matching sectors spanning 2,097,152 bytes; the local stock image SHA-256 is 5b41a5922ea019704da06da5bf836f101cd0aac9f379fbc1767ef6e043d990cd. Static inspection of the logged upstream kernel transfer contains repeated PowerPC instruction patterns for accesses to CAN-A interrupt flags and mailbox 1, consistent with NXP MPC561RM table B-14. This identifies CAN-A as the controller used by the stock kernel; it does not constitute a dynamic instruction trace or establish ownership of any mailbox for our code. The upstream kernel was physically exercised; our replacement was not. Remaining release blockers are independently verified RAM ownership, initialization and reset/exit behavior, and hardware validation with actuators disconnected. No raw transfer data or credentials retained.
