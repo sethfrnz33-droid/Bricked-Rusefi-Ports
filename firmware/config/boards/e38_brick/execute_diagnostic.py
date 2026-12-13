@@ -10,7 +10,7 @@ TOP=0x400000
 
 def sx(v,n): return v-(1<<n) if v&(1<<(n-1)) else v
 
-def run(path, bad_data=False):
+def run(path, bad_data=False, direct_call=False):
     raw=Path(path).read_bytes()
     e=struct.unpack_from('>16sHHIIIIIHHHHHH',raw)
     assert raw[:7]==b'\x7fELF\x01\x02\x01' and e[1:3]==(2,20)
@@ -32,11 +32,19 @@ def run(path, bad_data=False):
     assert mem[lo-BASE:hi-BASE]==bytes([0xa5])*(hi-lo)
     if bad_data: struct.pack_into('>I',mem,syms['lab_initialized']-BASE,0)
     r=[0]*32; cr=[False]*32; ca=0; lr=ctr=0; pc=e[4]; count=0; minsp=TOP; hist=Counter(); pcs=set()
+    # Direct ABI test starts with an existing caller frame and seeded nonvolatile state.
+    if direct_call:
+        assert not bad_data
+        pc=syms['e38_diag_callable']; lr=syms['_lab_stop']; r[1]=TOP-64; minsp=r[1]
+        preserved={i: (0x12340000+i*0x101) for i in (2,*range(13,32))}
+        for i,v in preserved.items(): r[i]=v
+        cr[8:20]=[True,False,False,False]*3
+        saved_cr=cr[8:20].copy(); before=bytes(mem[:bottom-BASE])
     def load(a,n):
         assert BASE<=a<=TOP-n and a%n==0, f'bad read {a:x}/{n}'
         return int.from_bytes(mem[a-BASE:a-BASE+n],'big')
     def store(a,n,v):
-        assert a%n==0 and (lo<=a<=hi-n or bottom<=a<=TOP-n), f'bad write {a:x}/{n}'
+        assert a%n==0 and ((not direct_call and lo<=a<=hi-n) or bottom<=a<=TOP-n), f'bad write {a:x}/{n}'
         mem[a-BASE:a-BASE+n]=(v&((1<<(8*n))-1)).to_bytes(n,'big'); writes.append((a,n))
     def compare(field,a,b,signed=False):
         if signed: a,b=sx(a&MASK,32),sx(b&MASK,32)
@@ -121,6 +129,12 @@ def run(path, bad_data=False):
             else: raise AssertionError(f'unknown xo {xo} at {pc:x}: {w:x}')
         else: raise AssertionError(f'unknown op {op} at {pc:x}: {w:x}')
         pc=nxt; minsp=min(minsp,r[1])
+    if direct_call:
+        assert r[3]==31 and r[1]==TOP-64 and lr==syms['_lab_stop']
+        assert all(r[i]==v for i,v in preserved.items()) and cr[8:20]==saved_cr
+        assert bytes(mem[:bottom-BASE])==before
+        assert minsp>=bottom and minsp%16==0
+        return dict(result=r[3],instructions=count,unique_pcs=len(pcs),stack_bytes=TOP-64-minsp,stores=len(writes),preserved_gprs=len(preserved),preserved_cr_fields=3,sha256=hashlib.sha256(raw).hexdigest())
     result=load(syms['lab_result'],4)
     assert result==(62 if bad_data else 63),f'result {result:x}'
     assert r[1]==TOP-16 and minsp>=bottom and minsp%16==0
@@ -130,4 +144,6 @@ def run(path, bad_data=False):
 
 if __name__=='__main__':
     import json
-    print(json.dumps({'positive':run(sys.argv[1]),'negative_data':run(sys.argv[1],True)},indent=2))
+    results={'positive':run(sys.argv[1]),'negative_data':run(sys.argv[1],True)}
+    if '--callable' in sys.argv[2:]: results['direct_call']=run(sys.argv[1],direct_call=True)
+    print(json.dumps(results,indent=2))
