@@ -1,0 +1,17 @@
+PASS big endianness
+PASS big page IDs
+PASS big quote balance
+PASS big no active unexpanded template tokens
+PASS little endianness
+PASS little page IDs
+PASS little quote balance
+PASS little no active unexpanded template tokens
+PASS signature matching
+PASS matching page sizes
+PASS persistent config size assertion
+PASS gpio_list sentinel-only
+PASS switch_input_pin_e_list sentinel-only
+PASS output_pin_e_list sentinel-only
+PASS brain_input_pin_e_list sentinel-only
+PASS adc_channel_e_list sentinel-only
+16 checks passed

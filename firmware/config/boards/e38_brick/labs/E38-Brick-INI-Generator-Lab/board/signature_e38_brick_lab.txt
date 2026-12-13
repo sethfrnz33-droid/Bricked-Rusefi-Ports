@@ -1,0 +1,2 @@
+! Offline schema identity, not a firmware release
+#define TS_SIGNATURE "rusEFI E38-offline-schema-be1.@@SIGNATURE_HASH@@"

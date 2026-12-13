@@ -1,0 +1,7 @@
+! E38 offline schema only: no physical pin mappings.
+#define TS_INI_ENDIANNESS big
+#define Gpio_enum "NONE", "INVALID"
+#define brain_input_pin_e_enum "NONE", "INVALID"
+#define switch_input_pin_e_enum "NONE", "INVALID"
+#define output_pin_e_enum "NONE", "INVALID"
+#define adc_channel_e_enum "Disabled", "INVALID"

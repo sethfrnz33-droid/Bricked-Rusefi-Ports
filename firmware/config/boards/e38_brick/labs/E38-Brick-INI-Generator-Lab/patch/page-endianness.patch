@@ -1,0 +1,19 @@
+--- a/TSProjectConsumer.java
++++ b/TSProjectConsumer.java
+@@ -215,7 +215,15 @@
+             if (!enabled)
+                 continue;
+             ordinal++;
+-            ids.add("\"" + page.identifier + "\"");
++            String endian = registry.get("TS_INI_ENDIANNESS");
++            String identifier = page.identifier;
++            // Existing literal identifiers encode little-endian uint16_t page values.
++            if ("big".equalsIgnoreCase(endian)) {
++                identifier = identifier.substring(4, 8) + identifier.substring(0, 4);
++            } else if (!"little".equalsIgnoreCase(endian)) {
++                throw new IllegalStateException("Unknown TS_INI_ENDIANNESS: " + endian);
++            }
++            ids.add("\"" + identifier + "\"");
+             sizes.add(registry.get(page.sizeVar));
+             readCmds.add("\"" + read + "%2i%2o%2c\"");
+             burnCmds.add(page.burnable ? "\"" + burn + "%2i\"" : "\"\"");
