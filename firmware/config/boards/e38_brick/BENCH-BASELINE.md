@@ -11,3 +11,7 @@ Operator-reported PCM Hammer CLI build 2026-12-11 20:45:37, OpenDIAG J2534, CAN 
 - No erase or programming operation was requested.
 
 This is evidence for the upstream stock RAM kernel and the main flash baseline only. It is not a hardware test of our callable routine, proof of the TAC SPI protocol, a complete secondary flash backup, or proof of throttle safety compatibility. The exact secondary calibration binary remains missing. No customer identifiers, access credentials or raw kernel bytes are retained here.
+
+## Stock diagnostic sweep
+
+Operator-supplied log: 256 identifiers requested, 43 positive responses, 213 unsupported. Independent parsing counted 43 unique positive identifiers. C9 and CA repeat the expected companion part numbers 12605899 and 12605912. C0 returned 12605900 and CC returned 12579969; their meanings are unverified. D9 returned NB and DA returned AB; revision interpretation is unverified. No internal SPI traffic or calibration binary was exposed. No customer identifiers or raw diagnostic trace retained. This does not validate a custom kernel or companion compatibility.
