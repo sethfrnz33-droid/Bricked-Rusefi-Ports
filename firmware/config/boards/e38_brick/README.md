@@ -243,3 +243,34 @@ Local timing tests rerun: 10,661 passed, 700 bytes native text, zero static data
 Run from the board directory: `python audit_read.py read1.bin read2.bin` and `python -m unittest -v test_audit_read`.
 
 As of 2026-12-12 the PCM Hammer develop README lists E38 read/write and boot sector support, but not clone, segment, recovery or slave writes (https://github.com/PcmHammer/PcmHammer/blob/develop/ReadMe.md). Main flash read/write support is not proof that a custom OS is accepted or recoverable. Actual read not supplied yet, no stock checksums verified, no flash-ready image produced, and no hardware writes performed. The audit result always reports flash_ready=false by design.
+
+## R12 — integrated RAM diagnostic and PHZ audit
+
+The new diagnostic entry combines startup-state checks, uptime, timer service, SIU snapshot selection, CAN frame codec and CAN bit-timing calculation in one synthetic, non-actuating application. A six-bit result mask of 0x3f represents all six checks passing. The new freestanding memcpy/memset helpers resolve the compiler-generated calls found during the integrated link. The build still assumes an existing CALRAM mapping; it is neither a reset-bootable image nor a PCM Hammer package. No MMIO, interrupt enable, CAN traffic, flash writes or watchdog changes in the diagnostic entry.
+
+Reproduce from repository root (Clang/LLD 17):
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+D=$(mktemp -d)
+F="--target=powerpc-none-eabi -mcpu=generic -ffreestanding -fno-builtin -fno-pic -fno-exceptions -fno-rtti -fno-unwind-tables -fno-asynchronous-unwind-tables -Os -Wall -Wextra -Werror"
+for x in runtime scheduler siu_interrupt timer_service; do clang++ $F -I"$P" -c "$P/$x.cpp" -o "$D/$x.o"; done
+clang++ $F -I"$P" -c "$B/diagnostic_main.cpp" -o "$D/diag.o"
+clang --target=powerpc-none-eabi -mcpu=generic -ffreestanding -fno-builtin -fno-pic -fno-unwind-tables -Os -Wall -Wextra -Werror -c "$B/lab_memory.c" -o "$D/memory.o"
+clang --target=powerpc-none-eabi -mcpu=generic -c "$B/ram_start.S" -o "$D/start.o"
+ld.lld -m elf32ppc -T "$B/ram_lab.ld" --gc-sections "$D/start.o" "$D/diag.o" "$D/runtime.o" "$D/scheduler.o" "$D/siu_interrupt.o" "$D/timer_service.o" "$D/memory.o" -o "$D/diagnostic.elf"
+python3 "$B/verify_ram.py" "$D/diagnostic.elf"
+size "$D/diagnostic.elf"
+readelf -Ws "$D/diagnostic.elf"
+gcc -O2 -fno-builtin -fsanitize=undefined -Dmemcpy=lab_memcpy -Dmemset=lab_memset -c "$B/lab_memory.c" -o "$D/host_memory.o"
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined -I"$P" "$B/diagnostic_main.cpp" "$B/diagnostic_test.cpp" "$P/runtime.cpp" "$P/scheduler.cpp" "$P/siu_interrupt.cpp" "$P/timer_service.cpp" "$D/host_memory.o" -o "$D/host_diag"
+"$D/host_diag"
+(cd "$B" && python3 -m unittest -v test_audit_phz)
+```
+
+Local verification on 2026-12-12: six diagnostic checks, two negative startup fixtures and 257 memory-helper length cases passed under UBSan on the host. Integrated ELF32 big-endian PowerPC link passed using previously built component objects; 3,044 bytes text, 4 initialized data, 32 BSS, 4 KiB reserved stack, no unresolved non-null symbols. R3 startup subset verifier passed again (171 instructions); it stops before C++ execution. No native C++ execution or physical bench validation claimed. Five new remote source blobs matched local tested files exactly.
+
+New `audit_phz.py` checks the version-one package manifest, controller type, main image size, archive CRC and manifest SHA-256, and reports missing slave references separately. Ten synthetic package scenarios passed. Applied to the operator-provided E38 OS 12614088 package: main image integrity passed, both referenced slave images absent, independent read not verified. Original package unchanged; no OEM bytes uploaded to the repository. Use `python3 audit_phz.py path/to/read.phz`. The tool never declares flash readiness or validates OEM firmware checksums.
+
+PCM Hammer documentation: https://github.com/PcmHammer/PcmHammer/blob/develop/ReadMe.md . E38 developer discussion cautions against changing OS until slave handling is established: https://pcmhacking.net/forums/viewtopic.php?p=139467 . Outstanding gates: independently acquired matching main-flash read, board/revision and boot compatibility, secondary-processor compatibility, proven recovery, native diagnostic execution and correct flash image qualification. No flash-ready image produced.
