@@ -33,3 +33,11 @@ The EpicEFI E38 developer reported a running engine and no slave issues on Decem
 ## Remaining evidence gates
 
 Confirm the actual chip marking and passive SPI capture on the stock isolated bench ECU with throttle motor disconnected, identify routing from physical evidence, and compare repeated captures. Do not assume a successful packet exchange proves throttle supervision. Keep diagnostic builds non-actuating until independent protection and failure behavior are established. No flash readiness or decoded companion protocol is claimed.
+
+## R17 — QSPI clock configuration candidate inventory
+
+Added a bounded static scan of direct halfword stores to the QSPI control register SPCR0, using local constant propagation. Actual OS 12614088 PHZ passed its main-image manifest hash and size checks. Nine candidate store sites, eight with unknown/conflicting constant data, one with recoverable configuration: master, normal output mode, SPI mode 1, configured width 16 bits, system-clock divisor 32. This is not proof of active settings, TAC routing, actual transfer width (BITSE can select 8 bits), or absolute SCK frequency. No protocol payloads or locations published.
+
+Reference: MPC561RM rev 1.2, §15.6.1.1 and tables 15-13/15-14, §15.6.5.2 (https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf). Indexed reference text verified; screenshot retrieval unavailable.
+
+Local tests: seven unittest methods passed, including all 65,536 SPCR0 field combinations. Both source blob hashes match the local tested files. Reproduce from board directory with `python -m unittest -v test_qspi_clock_inventory` and `python qspi_clock_inventory.py /path/to/read.phz`. No physical IO, stock modification, protection changes, or flash-readiness claim.
