@@ -5,7 +5,8 @@
 struct Model {
     unsigned base,code,n=0,reads=0;
     uint16_t addr[9]{},val[9]{};
-    uint16_t read16(unsigned a){assert(a==base);++reads;return uint16_t(code<<4);}
+    bool pending=true;
+    uint16_t read16(unsigned a){++reads;if(a==0x24)return pending?uint16_t(1u<<((base-0x80)/16)):0;assert(a==base);return uint16_t(code<<4); }
     void write16(unsigned a,uint16_t v){assert(n<9);addr[n]=a;val[n++]=v;}
 };
 int main(){
@@ -18,7 +19,7 @@ int main(){
         if(len>8||f.remote){assert(result==mpc5xx::TxResult::Invalid&&!m.reads&&!m.n);}
         else if(code!=8){assert(result==mpc5xx::TxResult::Busy&&m.reads==1&&!m.n);}
         else {
-            assert(result==mpc5xx::TxResult::Submitted&&m.reads==1&&m.n==9);
+            assert(result==mpc5xx::TxResult::Submitted&&m.reads==2&&m.n==9);
             assert(m.addr[0]==m.base&&m.val[0]==0x80);
             assert(m.addr[1]==m.base+2&&m.addr[2]==m.base+4);
             mpc5xx::CanWords w{m.val[1],m.val[2],{m.val[3],m.val[4],m.val[5],m.val[6]}};
@@ -34,5 +35,7 @@ int main(){
     Model m{0x80,8};mpc5xx::CanFrame f{0x800,8,false,false,{}};
     assert(mpc5xx::submitTxModel(m,0,f)==mpc5xx::TxResult::Invalid);
     f.id=1;assert(mpc5xx::submitTxModel(m,16,f)==mpc5xx::TxResult::Invalid&&!m.n&&!m.reads);
+    Model clean{0x80,8};clean.pending=false;
+    assert(mpc5xx::submitTxModel(clean,0,f)==mpc5xx::TxResult::Submitted&&clean.reads==2&&clean.n==8&&clean.addr[7]==0x80);
     printf("%u model cases; %u submissions; 2 invalid cases passed\n",cases,submitted);
 }
