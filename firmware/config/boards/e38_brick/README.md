@@ -66,3 +66,21 @@ size /tmp/e38-ram.elf
 Verified 2026-12-12: ELF entry 0x003f8000, 1,016 bytes text, 4 bytes initialized data, 32 bytes BSS, 4 KiB reserved stack. The focused integer verifier executed 171 linked startup instructions to the C++ entry boundary, confirmed 32 poisoned BSS bytes cleared, boundary sentinels, initialized data and stack alignment. It does not execute the C++ payload. Negative link tests rejected a 30,000-byte retained BSS addition and an explicit init_array section; unsupported constructor/runtime section checks are not a general ABI conformance proof. R1 and R2 host tests rerun (100,042 and 70,129 cases passed). Native C++ execution, exception vectors, interrupt handling, actual reset mapping, clock setup and full rusEFI remain outstanding. No hardware readiness claimed.
 
 CALRAM mapping reference: https://www.nxp.com/products/MPC561 (MPC561RM chapter 22).
+
+## R4 — native integer exception context frame (offline)
+
+Shared MPC5xx assembly saves/restores all 32 GPRs, CR, LR, CTR, XER, SRR0 and SRR1 in a 176-byte aligned frame. Header layout assertions compile on host and PowerPC. The MPC561 reference manual identifies external interrupt offset 0x500 and decrementer offset 0x900; these are constants only, not installed vectors (https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf, chapter 3). No C handler, FPU context, nested exceptions, interrupt acknowledge, MSR restoration semantics or physical exception entry is implemented. Capture and resume symbols are deliberately separate offline experiment entry points.
+
+From repository root after R3 build:
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+clang --target=powerpc-none-eabi -mcpu=generic -c "$P/exception_frame.S" -o /tmp/e38-frame.o
+python3 "$B/verify_exception.py" /tmp/e38-frame.o
+ld.lld -m elf32ppc -T "$B/ram_lab.ld" --gc-sections -u mpc5xx_lab_capture -u mpc5xx_lab_resume /tmp/e38-ram-start.o /tmp/e38-ram-main.o /tmp/e38-ram-runtime.o /tmp/e38-frame.o -o /tmp/e38-integrated.elf
+python3 "$B/verify_ram.py" /tmp/e38-integrated.elf
+size /tmp/e38-integrated.elf
+```
+
+Verified locally 2026-12-12: 1,024 randomized context round trips, 33,792 decoded instructions including the rfi boundary (no rfi state-transition semantics), register clobber/recovery and memory sentinels. Assembly object 136 bytes text; integrated RAM-only ELF 1,152 bytes text, 4 data, 32 BSS. R3 startup verifier passed again at 171 instructions. All three remote source blobs match local tested contents after removing a redundant Python semicolon and rerunning its tests. No real interrupt handling or scheduler, ECU actuation, physical execution or flash image claimed.
