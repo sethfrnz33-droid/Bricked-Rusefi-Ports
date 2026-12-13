@@ -20,7 +20,7 @@ extern "C" uint32_t e38_diag_callable() {
     mpc5xx::CanFrame tx{0x123,2,false,false,{0x12,0x34}}, rx;
     mpc5xx::CanWords words;
     if (mpc5xx::encodeCan(tx,words) && mpc5xx::decodeCan(2,words,rx) && rx.id==tx.id && rx.length==2 && rx.data[0]==0x12 && rx.data[1]==0x34) result|=8;
-    mpc5xx::CanTiming timing;
+    mpc5xx::CanTiming timing{};
     if (mpc5xx::planCanTiming(40000000,500000,875,1,1,timing) && unsigned(timing.divisor)*(1+timing.prop+timing.phase1+timing.phase2)==80) result|=16;
     return result;
 }
