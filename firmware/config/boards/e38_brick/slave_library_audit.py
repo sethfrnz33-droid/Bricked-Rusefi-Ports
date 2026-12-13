@@ -13,10 +13,19 @@ def inspect_segment(data, part, target):
         raise ValueError('invalid segment identity')
     ascii_hits = data.count(str(part).encode('ascii'))
     binary_hits = data.count(part.to_bytes(4, 'big'))
-    return dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
+    result = dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
                 ascii_id_hits=ascii_hits, binary_id_hits=binary_hits,
                 size_matches_reference=len(data) == SIZES[target],
                 identity_candidate=bool(ascii_hits and binary_hits and len(data) == SIZES[target]))
+    if target == 'slave-os' and len(data) >= 256:
+        # Observed in two upstream library OS segments; not a universal header rule.
+        first, second = data[:128], data[128:256]
+        matching = sum(a == b for a, b in zip(first, second))
+        result.update(header_pair_matching_bytes=matching,
+                      observed_packaging_pattern=(first[:96] == second[:96] and
+                                                  all(a != b for a, b in zip(first[96:], second[96:]))),
+                      full_slave_flash=False)
+    return result
 
 
 def audit(package, directory):
