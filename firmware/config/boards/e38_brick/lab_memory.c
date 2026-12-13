@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+#include <stddef.h>
+/* Minimal freestanding ABI helpers for the lab executable. Non-overlapping
+ * memcpy regions required. No MMIO, allocation or other runtime services. */
+void *memcpy(void *dest, const void *source, size_t n) {
+    unsigned char *d = dest;
+    const unsigned char *s = source;
+    for (size_t i=0; i<n; ++i) d[i]=s[i];
+    return dest;
+}
+void *memset(void *dest, int value, size_t n) {
+    unsigned char *d = dest;
+    for (size_t i=0; i<n; ++i) d[i]=(unsigned char)value;
+    return dest;
+}
