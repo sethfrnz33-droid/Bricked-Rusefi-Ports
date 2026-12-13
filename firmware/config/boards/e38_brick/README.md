@@ -129,3 +129,24 @@ readelf -Ws /tmp/e38-timer-scheduler.o
 ```
 
 Fresh local results: 100,049 timer-planner checks and 10,000 combined scheduler/planner simulation rounds passed, with late-poll catch-up, wraparound, long and idle deadlines tested. UBSan clean. PowerPC big-endian ELF32 relocatable objects linked; 68 bytes timer text, 556 bytes combined scheduler/timer text, zero static data/BSS and no unresolved non-null symbols. Four new source blobs and both reused scheduler source blobs matched locally verified hashes. These are host simulations and cross-compilation, not target execution or real interrupt integration. PCM Hammer remains the planned flashing utility; no flash image or hardware operation in this pass.
+
+## R7 — SIU interrupt source selection
+
+MPC561 regular mode exposes 16 priority positions; enhanced mode exposes 48. Implemented snapshot-based source selection from pending/mask banks, comparison with SIVEC, and decoding into external, USIU level and IMB source numbers. Register fields and priority ordering checked against MPC561RM rev 1.2 chapter 6, tables 6-3/6-4 and figures 6-15 through 6-17 (https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf), and NXP AN2472 (https://www.nxp.com/docs/en/application-note/AN2472.pdf). Indexed manufacturer excerpts were accessible; complete reference manual retrieval was unavailable.
+
+The decoder assumes non-nested interrupt operation, no source in service, and an externally acquired coherent snapshot. SIVEC mismatch returns Inconsistent, not a dispatched handler. No active request returns None regardless of SIVEC. It ignores reserved pending/mask bits. No register reads/writes, masks, acknowledgment, SISR handling, vector installation, board-specific peripheral assignment or actual interrupt delivery. Scheduler linkage below is a relocatable object link, not runtime integration.
+
+From repository root (using the R5 combined relocatable object):
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+g++ -I"$P" -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined "$P/siu_interrupt.cpp" "$B/siu_test.cpp" -o /tmp/e38-siu-test
+/tmp/e38-siu-test
+clang++ --target=powerpc-none-eabi -mcpu=generic -I"$P" -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -fno-unwind-tables -Os -Wall -Wextra -Werror -c "$P/siu_interrupt.cpp" -o /tmp/e38-siu.o
+ld.lld -m elf32ppc -r /tmp/e38-siu.o /tmp/e38-scheduler-combined.o -o /tmp/e38-siu-combined.o
+size /tmp/e38-siu.o /tmp/e38-siu-combined.o
+readelf -Ws /tmp/e38-siu-combined.o
+```
+
+Fresh local verification: 100,064 host cases passed (64 individual source positions and 100,000 random snapshots), including priority, masks, no pending source and inconsistent vector rejection. UBSan reported no errors. PowerPC cross-compile and relocatable link passed: 244 bytes new text, 1,676 bytes combined with R5 runtime/timebase/scheduler; zero static data/BSS and no unresolved non-null symbols. Three new remote source blobs matched local tested files exactly. No native interrupt dispatch execution, real board or flash validation. Next integrate a proven exception entry and timer service path, then peripheral-specific CAN and ADC handling.
