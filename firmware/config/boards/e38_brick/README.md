@@ -44,3 +44,25 @@ readelf -Ws /tmp/e38-combined.o
 ```
 
 2026-12-12 verified locally: 70,129 new host test cases (129 memory/stack, 70,000 uptime), plus rollover, invalid rate and interval-boundary assertions; ASan/UBSan reported no errors. Previous 100,042 conversion cases rerun successfully. Clang 17/LLD relocatable link: 628 bytes new text, 944 bytes combined text, zero data/BSS in these objects and no undefined non-null symbols. This excludes caller-owned state, application stack and the rest of rusEFI. Exact source blob hashes compared against locally tested files. No PowerPC runtime execution or real hardware validation in this pass; no physical startup sequence, interrupt vectors or firmware image produced.
+
+## R3 — RAM-only linked startup experiment
+
+An executable ELF32 big-endian PowerPC image with a 16-byte aligned stack, explicit BSS initialization and C++ entry. The experiment assumes CALRAM is already mapped at 0x003f8000 and instruction-fetchable; it is not the actual hardware reset entry and does not establish those mappings. Data is loaded at its run address by the lab loader. No flash image, physical MCU register writes or ECU I/O.
+
+Reproduce from the repository root (Clang/LLD 17, GNU readelf and Python 3):
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+F="--target=powerpc-none-eabi -mcpu=generic -ffreestanding -fno-builtin -fno-pic -fno-exceptions -fno-rtti -fno-unwind-tables -fno-asynchronous-unwind-tables -Os -Wall -Wextra -Werror"
+clang++ $F -I"$P" -c "$B/ram_main.cpp" -o /tmp/e38-ram-main.o
+clang --target=powerpc-none-eabi -mcpu=generic -c "$B/ram_start.S" -o /tmp/e38-ram-start.o
+clang++ $F -I"$P" -c "$P/runtime.cpp" -o /tmp/e38-ram-runtime.o
+ld.lld -m elf32ppc -T "$B/ram_lab.ld" --gc-sections /tmp/e38-ram-start.o /tmp/e38-ram-main.o /tmp/e38-ram-runtime.o -o /tmp/e38-ram.elf
+python3 "$B/verify_ram.py" /tmp/e38-ram.elf
+size /tmp/e38-ram.elf
+```
+
+Verified 2026-12-12: ELF entry 0x003f8000, 1,016 bytes text, 4 bytes initialized data, 32 bytes BSS, 4 KiB reserved stack. The focused integer verifier executed 171 linked startup instructions to the C++ entry boundary, confirmed 32 poisoned BSS bytes cleared, boundary sentinels, initialized data and stack alignment. It does not execute the C++ payload. Negative link tests rejected a 30,000-byte retained BSS addition and an explicit init_array section; unsupported constructor/runtime section checks are not a general ABI conformance proof. R1 and R2 host tests rerun (100,042 and 70,129 cases passed). Native C++ execution, exception vectors, interrupt handling, actual reset mapping, clock setup and full rusEFI remain outstanding. No hardware readiness claimed.
+
+CALRAM mapping reference: https://www.nxp.com/products/MPC561 (MPC561RM chapter 22).
