@@ -150,3 +150,24 @@ readelf -Ws /tmp/e38-siu-combined.o
 ```
 
 Fresh local verification: 100,064 host cases passed (64 individual source positions and 100,000 random snapshots), including priority, masks, no pending source and inconsistent vector rejection. UBSan reported no errors. PowerPC cross-compile and relocatable link passed: 244 bytes new text, 1,676 bytes combined with R5 runtime/timebase/scheduler; zero static data/BSS and no unresolved non-null symbols. Three new remote source blobs matched local tested files exactly. No native interrupt dispatch execution, real board or flash validation. Next integrate a proven exception entry and timer service path, then peripheral-specific CAN and ADC handling.
+
+## R8 — integrated timer service
+
+The shared TimerService owns the fixed-capacity scheduler and validates the maintenance interval. Each successful service call reports elapsed events and the next decrementer reload. Invalid time intervals leave prior state and result unchanged; arm/cancel remain relative to the last successful service or begin. The native adapter samples the MPC5xx timebase and calls this service; it deliberately does not write DEC, install vectors, enable interrupts or invoke callbacks. The caller must serialize access and account for latency before programming a physical timer. The MPC561 reference manual (https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf, decrementer and timebase register descriptions) confirms the decrementer sign-transition behavior and timebase clock dependency; the actual board clock remains unverified.
+
+From repository root (using the R7 combined relocatable object):
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+g++ -I"$P" -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined "$P/scheduler.cpp" "$P/timer_service.cpp" "$B/timer_service_test.cpp" -o /tmp/e38-service-test
+/tmp/e38-service-test
+F="--target=powerpc-none-eabi -mcpu=generic -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -fno-unwind-tables -Os -Wall -Wextra -Werror"
+clang++ $F -I"$P" -c "$P/timer_service.cpp" -o /tmp/e38-service.o
+clang++ $F -I"$P" -c "$B/timer_service_native.cpp" -o /tmp/e38-service-native.o
+ld.lld -m elf32ppc -r /tmp/e38-service.o /tmp/e38-service-native.o /tmp/e38-siu-combined.o -o /tmp/e38-service-combined.o
+size /tmp/e38-service.o /tmp/e38-service-native.o /tmp/e38-service-combined.o
+readelf -Ws /tmp/e38-service-combined.o
+```
+
+Fresh local results: 100,000 randomized service rounds, 800,000 slot comparisons against an independent absolute-deadline model, four maintenance limits, rollover, rejected intervals and invalid reinitialization. UBSan reported no errors. Clang 17 PowerPC build: 368 bytes service text, 84 bytes native adapter, 2,128 bytes combined relocatable text; zero static data/BSS and no unresolved non-null symbols. Host service instance 88 bytes, result 40 bytes; target object-instance sizes not measured. All four added source blobs matched the locally tested files. No target execution, real exception integration, hardware timer rearm, or full rusEFI build. PCM Hammer remains planned for eventual bench deployment.
