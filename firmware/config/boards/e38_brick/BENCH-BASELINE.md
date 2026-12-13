@@ -23,3 +23,13 @@ Independent parsing of the operator's verification log confirmed 46 matching sec
 ## Exact operator-supplied kernel binary
 
 Local binary inspection: 3204 bytes, MD5 de3626de41b76f872cffe7c248b904c7 (matches physical verification log), SHA-256 c2170de5e33c11f916536bccd57847c18305ad67bccc21dd217717d06a266150. Big-endian PowerPC entry begins with a relative branch to the following instruction; the following two instructions initialize r1 explicitly. This confirms the upstream entry establishes its own stack, not the same startup assumptions as our generic laboratory linker. The initial stock stack value differs from the laboratory stack-top setting. Static inspection alone cannot establish stack bounds, shutdown behavior, peripheral state or RAM ownership. No proprietary kernel bytes or personal data committed. No upload-ready image produced.
+
+## R34 — exact stock binary startup/exit analysis
+
+Disassembled the supplied 3,204-byte binary locally with LLVM's big-endian PowerPC disassembler. Reconfirmed MD5 de3626de41b76f872cffe7c248b904c7 and SHA-256 c2170de5e33c11f916536bccd57847c18305ad67bccc21dd217717d06a266150.
+
+- Startup establishes an explicit stack, initializes a derived version value, and calls two peripheral routines before entering a CAN polling loop. The startup stack address lies beyond the uploaded code/data interval; the transfer footprint is therefore not the full RAM working-set bound.
+- The receive dispatcher contains a terminal path which sends a one-byte 0x98 payload and then branches to itself, rather than returning to its caller. The actual bench log shows exactly this payload on the normal-mode request, followed by successful stock identification in the next session. Thus the unexpected-response message is consistent with the supplied binary; the mechanism and timing by which stock execution resumes are still unverified.
+- Static analysis also identifies startup writes to the QSPI control and queue regions, plus a completion-status polling loop. A QSPI snapshot taken after this initialization cannot be assumed to represent factory runtime configuration or the TAC exchange. The purpose of this transfer and the secondary MCU safety contract remain unverified.
+
+These are static observations cross-checked against the operator's real bench log, not dynamic execution of the stock binary. Do not copy its peripheral writes or terminal loop into an independent diagnostic without verifying state ownership, side effects and recovery. No proprietary code bytes, security credentials or customer identifiers committed. No custom upload or hardware execution performed.
