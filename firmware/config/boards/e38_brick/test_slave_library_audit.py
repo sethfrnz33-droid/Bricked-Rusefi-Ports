@@ -37,6 +37,21 @@ class TestAudit(unittest.TestCase):
             (root / '2.bin').write_bytes(fixture(3, SIZES['slave-calibration']))
             self.assertFalse(audit(package, root)['both_identity_candidates'])
 
+    def test_os_packaging_evidence(self):
+        prefix = bytes(range(96))
+        for tail in (bytes(32), bytes(range(32))):
+            other = bytes(x ^ 255 for x in tail)
+            data = prefix + tail + prefix + other
+            r = inspect_segment(data, 12345678, 'slave-os')
+            self.assertTrue(r['observed_packaging_pattern'])
+            self.assertEqual(r['header_pair_matching_bytes'], 96)
+            self.assertFalse(r['full_slave_flash'])
+            for pos in (0, 95, 96, 127):
+                altered = bytearray(data)
+                altered[128 + pos] = altered[pos] if pos >= 96 else altered[pos] ^ 1
+                self.assertFalse(inspect_segment(altered, 12345678, 'slave-os')['observed_packaging_pattern'])
+        self.assertFalse(inspect_segment(bytes(256), 1, 'slave-os')['observed_packaging_pattern'])
+
     def test_invalid_target(self):
         with self.assertRaises(ValueError):
             inspect_segment(b'', 1, 'main')
