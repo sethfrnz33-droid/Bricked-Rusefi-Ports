@@ -192,3 +192,24 @@ readelf -h -Ws /tmp/e38-can-linked.o
 ```
 
 Fresh local results: 136,864 host round trips (36,864 exhaustive standard ID/length/RTR combinations plus 100,000 seeded extended frames), two known register-word fixtures and invalid-input rejection. An initial incorrect expected extended ID_HIGH literal was corrected to 0xc6dd after independent arithmetic; the final test suite passed with UBSan enabled. Native relocatable ELF32 big-endian PowerPC object: 468 bytes text, zero static data/BSS, no unresolved non-null symbols. Three remote blobs matched local tested sources exactly. No native execution or physical CAN validation. PCM Hammer remains the planned flash tool; this is not a flashable firmware.
+
+## R10 — TouCAN receive mailbox service
+
+Bounded receive service over an injected 16-bit register provider: check IFLAG before CS, defer BUSY, read a locked full/overrun buffer, clear only its observed flag, and release via TIMER. Retains other flags and a simulated new frame queued until unlock. Standard timestamps retain 16 bits; extended timestamps retain eight. Unsupported DLC is consumed and reported malformed without modifying the caller's result. Unexpected mailbox states leave the flag pending for diagnosis. Caller owns an already configured receive buffer and exclusive controller access. No physical register provider, TX initiation, active CS writes or controller configuration. Clearing the observed flag before unlocking is a candidate ordering tested in a simplified model, not hardware-qualified timing.
+
+References: MPC561RM rev 1.2, §§16.3.1, 16.4.4, 16.7.14 (https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf), and MPC561.C errata CDR_AR_1142 and adjacent TX/RX interaction and bus-off advisories (https://www.nxp.com/docs/en/errata/MPC561CCE.pdf). Active receive CS writes are avoided. Real TX/RX concurrency, stepping-specific errata, bus-off handling and timing remain outstanding. The reference manual indexed text was accessible but its page screenshot was unavailable; the errata page image was verified.
+
+Reproduce from repository root:
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+g++ -I"$P" -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined "$B/toucan_rx_test.cpp" -o /tmp/e38-rx-test
+/tmp/e38-rx-test
+clang++ --target=powerpc-none-eabi -mcpu=generic -I"$P" -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -Os -Wall -Wextra -Werror -c "$B/toucan_rx_native.cpp" -o /tmp/e38-rx.o
+ld.lld -m elf32ppc -r /tmp/e38-rx.o -o /tmp/e38-rx-linked.o
+size /tmp/e38-rx-linked.o
+readelf -h -Ws /tmp/e38-rx-linked.o
+```
+
+Fresh local verification: 16,400 host cases plus invalid-slot rejection, covering all 16 mailbox indices, 16 code values, 16 DLC values, two ID formats and two modeled queued-frame conditions, plus empty-flag cases. UBSan clean. Removed a compiler-emitted memcpy by decoding directly into the output after DLC validation. Final native big-endian PowerPC relocatable text 728 bytes, zero static data/BSS, no unresolved non-null symbols. Three added source blobs and the existing R9 codec match the local tested Git blob hashes. No target runtime execution or actual CAN traffic; PCM Hammer deployment remains planned, no flashable image produced.
