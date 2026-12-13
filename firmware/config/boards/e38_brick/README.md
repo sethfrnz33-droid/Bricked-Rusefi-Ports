@@ -213,3 +213,33 @@ readelf -h -Ws /tmp/e38-rx-linked.o
 ```
 
 Fresh local verification: 16,400 host cases plus invalid-slot rejection, covering all 16 mailbox indices, 16 code values, 16 DLC values, two ID formats and two modeled queued-frame conditions, plus empty-flag cases. UBSan clean. Removed a compiler-emitted memcpy by decoding directly into the output after DLC validation. Final native big-endian PowerPC relocatable text 728 bytes, zero static data/BSS, no unresolved non-null symbols. Three added source blobs and the existing R9 codec match the local tested Git blob hashes. No target runtime execution or actual CAN traffic; PCM Hammer deployment remains planned, no flashable image produced.
+
+## R11 — CAN bit timing and first-flash preparation
+
+The TouCAN timing planner calculates exact nominal bit rates from a supplied system clock, searches valid segment lengths and chooses the closest sample point, preferring more time quanta on ties. It uses single sampling, enforces at least ten system clocks per bit and avoids the prescaler-one/short phase-two case. See MPC561RM rev 1.2 §§16.3.3.1, 16.7.5–7 (https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf). Indexed manual text was accessible; page screenshots could not be retrieved. Board clock, propagation delay, oscillator tolerance and physical timing remain unverified. No configuration writes are performed.
+
+Reproduce from repository root:
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+g++ -I"$P" -std=c++17 -Wall -Wextra -Werror -O2 -fsanitize=undefined "$B/toucan_timing_test.cpp" -o /tmp/e38-timing-test
+/tmp/e38-timing-test
+clang++ --target=powerpc-none-eabi -mcpu=generic -I"$P" -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -Os -Wall -Wextra -Werror -c "$B/toucan_timing_native.cpp" -o /tmp/e38-timing.o
+ld.lld -m elf32ppc -r /tmp/e38-timing.o -o /tmp/e38-timing-linked.o
+size /tmp/e38-timing-linked.o
+readelf -Ws /tmp/e38-timing-linked.o
+```
+
+Local timing tests rerun: 10,661 passed, 700 bytes native text, zero static data/BSS, no unresolved non-null symbols. Added a read-only Python backup comparator and seven synthetic scenarios (matching, mismatch, truncated, uniform, empty, same file, missing file). These passed. All five new remote blobs exactly match local files. No target execution.
+
+### First-flash gates
+
+1. Acquire two independent main-flash reads from the same bench ECU; retain the identification/read logs, PCM Hammer version and ECU label/revision. Keep the original dumps privately and unchanged.
+2. Compare size (expected 2 MiB for the targeted main flash), SHA-256 and byte equality using the read-only script. This cannot prove independent acquisition, completeness of the ECU backup, correct checksums or valid firmware.
+3. Verify exact board/OS memory layout, image integrity requirements, preservation of existing protection and secondary processor compatibility; establish a proven restore path before writing a custom image.
+4. First candidate is a non-actuating bench diagnostic firmware; no engine outputs or installed vehicle test. Produce and qualify an actual flash-format image separately from the RAM-only lab ELF. Confirm startup, watchdog behavior and CAN diagnostic connectivity on isolated hardware before further expansion.
+
+Run from the board directory: `python audit_read.py read1.bin read2.bin` and `python -m unittest -v test_audit_read`.
+
+As of 2026-12-12 the PCM Hammer develop README lists E38 read/write and boot sector support, but not clone, segment, recovery or slave writes (https://github.com/PcmHammer/PcmHammer/blob/develop/ReadMe.md). Main flash read/write support is not proof that a custom OS is accepted or recoverable. Actual read not supplied yet, no stock checksums verified, no flash-ready image produced, and no hardware writes performed. The audit result always reports flash_ready=false by design.
