@@ -107,3 +107,25 @@ Verified locally 2026-12-12: 100,000 randomized scheduler rounds, 800,000 per-sl
 ## Deployment direction — PCM Hammer
 
 Operator selected PCM Hammer as planned E38 bench flashing tool. Upstream lists E38 read/write support: https://github.com/PcmHammer/PcmHammer/blob/develop/ReadMe.md . Keep the main firmware build independent of the flashing utility. Actual custom image acceptance, hardware revision, main-flash layout, stock backup integrity, secondary processor compatibility, and recovery are unverified. No flash packaging, protection changes or hardware writes in R5. The present RAM-only lab ELF is not a PCM Hammer image.
+
+## R6 — decrementer timer layer
+
+Adds native privileged DEC read/load instructions and a pure deadline planner. The decrementer counts in timebase ticks and requests an exception on transition from zero to all ones; loading N-1 schedules the transition after N ticks. See MPC561RM rev 1.2, system configuration and protection, decrementer register description: https://www.nxp.com/docs/en/data-sheet/MPC561RM.pdf . The plan caps idle and long intervals at a caller-selected maintenance interval (1 through 2^31 ticks). Actual board clock, pending exception delivery, rearm latency and interrupt ownership remain unverified. No timer is armed by existing RAM-only startup.
+
+Reproduce from repository root:
+
+```sh
+P=firmware/hw_layer/ports/mpc5xx
+B=firmware/config/boards/e38_brick
+g++ -I"$P" -std=c++17 -Wall -Wextra -Werror -O2 -fsanitize=undefined "$B/timer_test.cpp" -o /tmp/e38-timer-test
+/tmp/e38-timer-test
+g++ -I"$P" -std=c++17 -Wall -Wextra -Werror -O2 -fsanitize=undefined "$P/scheduler.cpp" "$B/timer_scheduler_test.cpp" -o /tmp/e38-timer-scheduler-test
+/tmp/e38-timer-scheduler-test
+clang++ --target=powerpc-none-eabi -mcpu=generic -I"$P" -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -fno-unwind-tables -Os -Wall -Wextra -Werror -c "$B/timer_native.cpp" -o /tmp/e38-timer-native.o
+clang++ --target=powerpc-none-eabi -mcpu=generic -I"$P" -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -fno-unwind-tables -Os -Wall -Wextra -Werror -c "$P/scheduler.cpp" -o /tmp/e38-scheduler.o
+ld.lld -m elf32ppc -r /tmp/e38-timer-native.o /tmp/e38-scheduler.o -o /tmp/e38-timer-scheduler.o
+size /tmp/e38-timer-native.o /tmp/e38-timer-scheduler.o
+readelf -Ws /tmp/e38-timer-scheduler.o
+```
+
+Fresh local results: 100,049 timer-planner checks and 10,000 combined scheduler/planner simulation rounds passed, with late-poll catch-up, wraparound, long and idle deadlines tested. UBSan clean. PowerPC big-endian ELF32 relocatable objects linked; 68 bytes timer text, 556 bytes combined scheduler/timer text, zero static data/BSS and no unresolved non-null symbols. Four new source blobs and both reused scheduler source blobs matched locally verified hashes. These are host simulations and cross-compilation, not target execution or real interrupt integration. PCM Hammer remains the planned flashing utility; no flash image or hardware operation in this pass.
